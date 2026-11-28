@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, X, Minus, Compass, Sparkles } from 'lucide-react';
+import { Check, X, Minus, Compass, ShieldCheck } from 'lucide-react';
 
 type Status = 'yes' | 'no' | 'partial';
 
@@ -174,7 +174,7 @@ export const Slide4Alternatives: React.FC = () => {
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: r.highlight ? 20 : 18, fontWeight: 800 }}>
-                  {r.highlight && <Sparkles size={19} />}
+                  {r.highlight && <ShieldCheck size={21} />}
                   {r.name}
                 </div>
                 <div

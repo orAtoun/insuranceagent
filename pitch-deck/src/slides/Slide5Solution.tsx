@@ -8,7 +8,8 @@ import {
   HeartPulse,
   Stethoscope,
   CheckCircle2,
-  Sparkles,
+  ShieldCheck,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 const CHAOS_CARDS = [
@@ -42,7 +43,7 @@ export const Slide5Solution: React.FC = () => {
   return (
     <div>
       <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
-        <Sparkles size={14} />
+        <ShieldCheck size={14} />
         06 · Introducing CoverOS
       </motion.div>
 
@@ -182,7 +183,7 @@ export const Slide5Solution: React.FC = () => {
             }}
           >
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 16.5, fontWeight: 800, color: '#0B1324' }}>
-              <Sparkles size={18} color="#2563EB" />
+              <SlidersHorizontal size={17} color="#2563EB" />
               AI Engine + Exact Rules
             </div>
             <div className="mono" style={{ fontSize: 12, fontWeight: 700, color: '#2563EB', marginTop: 2 }}>

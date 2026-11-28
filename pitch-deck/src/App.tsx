@@ -1,14 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Maximize2,
-  Minimize2,
-  StickyNote,
-  Printer,
-  Sparkles,
-} from 'lucide-react';
 import { SLIDES_META } from './slides/speakerNotes';
 import { Slide0Cover } from './slides/Slide0Cover';
 import { Slide1Hook } from './slides/Slide1Hook';
@@ -23,7 +14,6 @@ export default function App() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [showNotes, setShowNotes] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const total = SLIDES_META.length;
   const current = SLIDES_META[index];
@@ -46,12 +36,6 @@ export default function App() {
     } else {
       document.exitFullscreen?.().catch(() => {});
     }
-  }, []);
-
-  useEffect(() => {
-    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', onFsChange);
-    return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
   useEffect(() => {
@@ -106,39 +90,8 @@ export default function App() {
           <div className="bloom bloom-2" />
         </div>
 
-        {/* Minimal Top Bar */}
-        <header className="deck-header">
-          <div className="brand-mark">
-            <div className="brand-orb">
-              <Sparkles size={13} />
-            </div>
-            <span>CoverOS</span>
-          </div>
-
-          <div className="header-right">
-            <span className="slide-counter">
-              {current.label} &nbsp;|&nbsp; {index + 1} / {total}
-            </span>
-            <button
-              className="icon-btn"
-              onClick={() => setShowNotes((v) => !v)}
-              title="Toggle Speaker Notes (N)"
-            >
-              <StickyNote size={13} />
-              Notes
-            </button>
-            <button className="icon-btn" onClick={() => window.print()} title="Print / Save PDF">
-              <Printer size={13} />
-              PDF
-            </button>
-            <button className="icon-btn" onClick={toggleFullscreen} title="Fullscreen (F)">
-              {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-            </button>
-          </div>
-        </header>
-
-        {/* Active Slide Viewport */}
-        <main className="stage-viewport">
+        {/* Full-Stage Active Slide Viewport (Clean, Headerless Cinema Mode) */}
+        <main className="stage-viewport" style={{ paddingTop: 28, paddingBottom: 14 }}>
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={current.id}
@@ -154,7 +107,7 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        {/* Speaker Notes Drawer */}
+        {/* Keyboard-Triggered Speaker Notes Drawer (Press N) */}
         <AnimatePresence>
           {showNotes && (
             <motion.div
@@ -169,8 +122,8 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Minimal Bottom Progress & Controls */}
-        <footer className="deck-footer">
+        {/* Ultra-Minimal Centered Progress Dots Only */}
+        <footer className="deck-footer" style={{ justifyContent: 'center', height: 42 }}>
           <div className="progress-dots">
             {SLIDES_META.map((s, idx) => (
               <button
@@ -181,28 +134,6 @@ export default function App() {
                 title={s.label}
               />
             ))}
-          </div>
-
-          <div className="nav-controls">
-            <span className="nav-hint">← / → or Space · N notes · F fullscreen</span>
-            <button
-              className="icon-btn"
-              onClick={prev}
-              disabled={index === 0}
-              style={{ opacity: index === 0 ? 0.4 : 1 }}
-            >
-              <ChevronLeft size={15} />
-              Prev
-            </button>
-            <button
-              className="icon-btn"
-              onClick={next}
-              disabled={index === total - 1}
-              style={{ opacity: index === total - 1 ? 0.4 : 1 }}
-            >
-              Next
-              <ChevronRight size={15} />
-            </button>
           </div>
         </footer>
       </div>

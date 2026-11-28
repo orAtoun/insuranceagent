@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Users } from 'lucide-react';
 
 export const Slide0Cover: React.FC<{ onNext: () => void }> = ({ onNext }) => {
   return (
@@ -71,7 +71,22 @@ export const Slide0Cover: React.FC<{ onNext: () => void }> = ({ onNext }) => {
             marginBottom: 26,
           }}
         >
-          <Sparkles size={32} />
+          {/* Custom Geometric CoverOS Shield-Layer Emblem */}
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path
+              d="M18 4L30 9V17.5C30 24.4 24.9 30.2 18 32C11.1 30.2 6 24.4 6 17.5V9L18 4Z"
+              stroke="white"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12.5 18L16.3 21.8L24 14"
+              stroke="white"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </motion.div>
 
         <motion.div

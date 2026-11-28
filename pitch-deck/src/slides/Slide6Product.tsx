@@ -9,7 +9,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Bell,
-  Sparkles,
+  Layers,
   Clock,
   Send,
   Wallet,
@@ -33,7 +33,7 @@ export const Slide6Product: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 18, marginBottom: 22 }}>
         <div>
           <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
-            <Sparkles size={14} />
+            <Layers size={14} />
             07 · Product in Motion
           </motion.div>
           <motion.h1

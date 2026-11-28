@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HeartPulse, Users, Plane, Home, Car, Sparkles, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { HeartPulse, Users, Plane, Home, Car, Compass, ArrowUpRight, ShieldCheck } from 'lucide-react';
 
 const STEPS = [
   {
@@ -33,7 +33,7 @@ export const Slide7Vision: React.FC = () => {
   return (
     <div>
       <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
-        <Sparkles size={14} />
+        <Compass size={14} />
         08 · Vision &amp; Expansion
       </motion.div>
 
