@@ -1,0 +1,4 @@
+node_modules/
+pitch-deck/dist/
+.DS_Store
+*.log
