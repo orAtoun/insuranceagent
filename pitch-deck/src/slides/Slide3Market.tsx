@@ -114,7 +114,7 @@ export const Slide3Market: React.FC = () => (
         GO-TO-MARKET
       </div>
       <div style={{ fontSize: 19, fontWeight: 800, color: '#F8FAFC' }}>
-        Start with families with kids
+        Start with families with 2+ kids
         <span style={{ fontWeight: 500, color: '#CBD5E1' }}> — many plans, from several companies</span>
       </div>
     </motion.div>

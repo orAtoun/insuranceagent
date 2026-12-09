@@ -78,7 +78,7 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend ₪17.9 billion a year on private health insurance. And families lose money in two ways. Problem one: paying twice. A third of insured people hold duplicate coverage — wasting ₪1.5 billion every year. Problem two: leaving money and care behind. The Competition Authority found that 70% of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with 27% actually giving up on seeing a specialist because of the bureaucracy. We start with families with kids — they hold the most plans, from the most companies.',
+      'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend ₪17.9 billion a year on private health insurance. And families lose money in two ways. Problem one: paying twice. A third of insured people hold duplicate coverage — wasting ₪1.5 billion every year. Problem two: leaving money and care behind. The Competition Authority found that 70% of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with 27% actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
     beats: [
       {
         cue: 'Market Size',
@@ -90,7 +90,7 @@ export const SLIDES_META: SlideMeta[] = [
       },
       {
         cue: 'Problem 2 · Leaving Money & Care Behind',
-        text: '**Problem two: leaving money and care behind.** The Competition Authority found that **70%** of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with **27%** actually giving up on seeing a specialist because of the bureaucracy. We start with families with kids — they hold the most plans, from the most companies.',
+        text: '**Problem two: leaving money and care behind.** The Competition Authority found that **70%** of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with **27%** actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
       },
     ],
   },
