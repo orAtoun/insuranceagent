@@ -164,31 +164,6 @@ export const Slide0Cover: React.FC<{ onNext: () => void }> = ({ onNext }) => {
             </motion.div>
           ))}
         </motion.div>
-
-        <motion.button
-          className="screen-only"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.46 }}
-          onClick={onNext}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '13px 26px',
-            borderRadius: 99,
-            border: 'none',
-            background: 'linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%)',
-            color: '#fff',
-            fontSize: 15.5,
-            fontWeight: 700,
-            cursor: 'pointer',
-            boxShadow: 'none',
-          }}
-        >
-          Start Pitch
-          <ArrowRight size={18} />
-        </motion.button>
       </div>
     </div>
   );
