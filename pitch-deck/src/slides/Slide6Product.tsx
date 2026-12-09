@@ -353,20 +353,12 @@ export const Slide6Product: React.FC<{ step?: number }> = ({ step = 99 }) => (
     </motion.div>
     <motion.h1
       className="slide-h1"
-      style={{ fontSize: 'clamp(32px, 3.6vw, 50px)', marginBottom: 6 }}
+      style={{ fontSize: 'clamp(32px, 3.6vw, 50px)', marginBottom: 20 }}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
     >
       How CoverOS works for Noa
     </motion.h1>
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.08 }}
-      style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink-secondary)', marginBottom: 18 }}
-    >
-      Two moments in Noa’s year.
-    </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2.05fr) minmax(0, 1fr)', gap: 18, alignItems: 'stretch' }}>
       <AppWindow step={step} />
