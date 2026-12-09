@@ -27,11 +27,11 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '0:00 – 0:20',
     theme: 'light',
     speakerNote:
-      'This is a ₪1,800 receipt. It’s been in a drawer for three months. Hi, we’re Or, Yuval, and Sergey. Israeli families pay thousands of shekels a year for health insurance — and when they actually need it, they don’t know how to use it. We’re building CoverOS: an independent AI assistant that helps families use the health insurance they already pay for.',
+      'Hi, we’re Or, Yuval, and Sergey. Israeli families pay thousands of shekels a year for health insurance — and when they actually need it, they don’t know how to use it. We’re building CoverOS: an independent AI assistant that helps families use the health insurance they already pay for.',
     beats: [
       {
         cue: 'Opening Hook',
-        text: 'This is a ₪1,800 receipt. It’s been in a drawer for three months. Hi, we’re Or, Yuval, and Sergey. Israeli families pay thousands of shekels a year for health insurance — and when they actually need it, they don’t know how to use it.',
+        text: 'Hi, we’re Or, Yuval, and Sergey. Israeli families pay thousands of shekels a year for health insurance — and when they actually need it, they don’t know how to use it.',
       },
       {
         cue: 'One-Liner',
