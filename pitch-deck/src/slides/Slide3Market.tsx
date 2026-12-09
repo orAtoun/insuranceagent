@@ -52,18 +52,10 @@ export const Slide3Market: React.FC = () => (
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.1 }}
-      style={{ fontSize: 18, fontWeight: 500, color: '#CBD5E1', marginBottom: 6 }}
+      style={{ fontSize: 18, fontWeight: 500, color: '#CBD5E1', marginBottom: 22 }}
     >
       Israelis spend <strong style={{ color: '#38BDF8' }}>₪17.9B a year</strong> on private health insurance{' '}
       <span className="mono" style={{ fontSize: 12, color: '#94A3B8' }}>(CMA, 2024)</span> — and lose money in two ways:
-    </motion.div>
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.12 }}
-      style={{ fontSize: 15, fontWeight: 600, color: '#7DD3FC', marginBottom: 18 }}
-    >
-      Our market: every Israeli family with a private health plan
     </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
@@ -102,5 +94,29 @@ export const Slide3Market: React.FC = () => (
         </motion.div>
       ))}
     </div>
+
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.4 }}
+      style={{
+        marginTop: 18,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 16,
+        padding: '14px 22px',
+        borderRadius: 16,
+        background: 'rgba(56,189,248,0.12)',
+        border: '1.5px solid rgba(56,189,248,0.35)',
+      }}
+    >
+      <div className="mono" style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', color: '#38BDF8', whiteSpace: 'nowrap' }}>
+        GO-TO-MARKET
+      </div>
+      <div style={{ fontSize: 19, fontWeight: 800, color: '#F8FAFC' }}>
+        Start with families with kids
+        <span style={{ fontWeight: 500, color: '#CBD5E1' }}> — many plans, from several companies</span>
+      </div>
+    </motion.div>
   </div>
 );
