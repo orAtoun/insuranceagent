@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { HeartPulse, ArrowRight, Compass, Check } from 'lucide-react';
 import { Avatar, PersonId } from './avatars';
 
-const FOUNDERS: { id: PersonId; name: string; role: string; color: string }[] = [
-  { id: 'or', name: 'Or', role: 'Product', color: '#2563EB' },
-  { id: 'yuval', name: 'Yuval', role: 'Finance', color: '#0EA5E9' },
-  { id: 'sergey', name: 'Sergey', role: 'GCP Sales', color: '#4F46E5' },
+const FOUNDERS: { id: PersonId; name: string; role: string; why: string; color: string }[] = [
+  { id: 'or', name: 'Or', role: 'Product', why: 'Makes insurance simple enough for every family', color: '#2563EB' },
+  { id: 'yuval', name: 'Yuval', role: 'Finance', why: 'Knows how policies, caps and payouts really work', color: '#0EA5E9' },
+  { id: 'sergey', name: 'Sergey', role: 'Sales · Google Cloud', why: 'Opens the door to employers, our fastest channel', color: '#4F46E5' },
 ];
 
 const Pillar: React.FC<{
@@ -55,9 +55,9 @@ export const Slide7Vision: React.FC = () => {
         Why us, and where we’re going
       </motion.h1>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginBottom: 20 }}>
-        <Pillar idx={0} badge="THE TEAM" title="Product + Finance + Sales" color="#2563EB" bg="#EFF6FF">
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginTop: 2 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.9fr 1fr', gap: 18, marginBottom: 20 }}>
+        <Pillar idx={0} badge="WHY US" title="The team this problem needs" color="#2563EB" bg="#EFF6FF">
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, marginTop: 2 }}>
             {FOUNDERS.map((f, i) => (
               <motion.div
                 key={f.id}
@@ -69,6 +69,7 @@ export const Slide7Vision: React.FC = () => {
                 <Avatar who={f.id} mood="happy" size={58} ring={f.color} ringWidth={2} shadow={false} />
                 <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--ink)', marginTop: 6, lineHeight: 1.1 }}>{f.name}</div>
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: f.color, marginTop: 2, whiteSpace: 'nowrap' }}>{f.role}</div>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-secondary)', marginTop: 6, lineHeight: 1.35, maxWidth: 190 }}>{f.why}</div>
               </motion.div>
             ))}
           </div>
@@ -80,16 +81,6 @@ export const Slide7Vision: React.FC = () => {
             items={[
               'Family subscription or employer benefit',
               'No insurer kickbacks — always on the family’s side',
-            ]}
-          />
-        </Pillar>
-
-        <Pillar idx={2} badge="HEAD START" title="Already Built & Tested" color="#4F46E5" bg="#EEF2FF">
-          <Points
-            color="#4F46E5"
-            items={[
-              'Working bilingual prototype (Hebrew + English)',
-              'Tested on real Migdal, Phoenix & Maccabi Sheli policies',
             ]}
           />
         </Pillar>

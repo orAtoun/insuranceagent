@@ -174,15 +174,15 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '4:05 – 4:50',
     theme: 'light',
     speakerNote:
-      'Why us? I build consumer products, Yuval knows insurance economics, and Sergey sells to large companies at Google Cloud — our route to employers. We take no commission from insurers. Families or employers pay us — so we’re always on the family’s side. Our bilingual prototype already works on real Migdal, Phoenix, and Maccabi Sheli policies. Today, we help families use the health insurance they already have. Next, with licensing in place, we match each family with better policies. Then travel, home, and car. No more receipts in the drawer. CoverOS: for every Noa and Amit. Thank you.',
+      'Why us? I make complex things simple for consumers. Yuval knows how policies, caps and payouts really work. And Sergey sells to large companies at Google Cloud — he opens the door to employers. We take no commission from insurers. Families or employers pay us — so we’re always on the family’s side. Today, we help families use the health insurance they already have. Next, with licensing in place, we match each family with better policies. Then travel, home, and car. No more receipts in the drawer. CoverOS: for every Noa and Amit. Thank you.',
     beats: [
       {
         cue: 'The Team',
-        text: 'Why us? **I** build consumer products, **Yuval** knows insurance economics, and **Sergey** sells to large companies at Google Cloud — our route to employers.',
+        text: 'Why us? **I** make complex things simple for consumers. **Yuval** knows how policies, caps and payouts really work. And **Sergey** sells to large companies at Google Cloud — he opens the door to employers.',
       },
       {
-        cue: 'Business Model & Head Start',
-        text: 'We take **no commission from insurers**. Families or employers pay us — so we’re always on the family’s side. Our bilingual prototype already works on real **Migdal, Phoenix, and Maccabi Sheli** policies.',
+        cue: 'Business Model',
+        text: 'We take **no commission from insurers**. Families or employers pay us — so we’re always on the family’s side.',
       },
       {
         cue: 'Vision & Close',
