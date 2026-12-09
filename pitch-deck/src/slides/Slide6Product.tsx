@@ -349,7 +349,7 @@ export const Slide6Product: React.FC<{ step?: number }> = ({ step = 99 }) => (
   <div>
     <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
       <Layers size={14} />
-      06 · Product in Action &middot; Working Prototype Built
+      06 · Product in Action
     </motion.div>
     <motion.h1
       className="slide-h1"
@@ -357,7 +357,7 @@ export const Slide6Product: React.FC<{ step?: number }> = ({ step = 99 }) => (
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      How Noa uses it today
+      How CoverOS works for Noa
     </motion.h1>
     <motion.div
       initial={{ opacity: 0 }}
@@ -365,7 +365,7 @@ export const Slide6Product: React.FC<{ step?: number }> = ({ step = 99 }) => (
       transition={{ delay: 0.08 }}
       style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink-secondary)', marginBottom: 18 }}
     >
-      Two real cases from our working prototype.
+      Two moments in Noa’s year.
     </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2.05fr) minmax(0, 1fr)', gap: 18, alignItems: 'stretch' }}>
