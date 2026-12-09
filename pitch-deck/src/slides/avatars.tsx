@@ -22,7 +22,7 @@ interface PersonSpec {
 }
 
 export const PEOPLE = {
-  or: { name: 'Or', skin: '#EEC3A0', hair: '#2B2233', shirt: '#2563EB', bg: '#DBEAFE', hairStyle: 'curly', glasses: true },
+  or: { name: 'Or', skin: '#EEC3A0', hair: '#2B2233', shirt: '#2563EB', bg: '#DBEAFE', hairStyle: 'short' },
   yuval: { name: 'Yuval', skin: '#E7B48C', hair: '#4A2F22', shirt: '#0EA5E9', bg: '#E0F2FE', hairStyle: 'side' },
   sergey: { name: 'Sergey', skin: '#F3D2B8', hair: '#B98B4E', shirt: '#4F46E5', bg: '#E0E7FF', hairStyle: 'crop' },
   noa: { name: 'Noa', skin: '#F1C7A6', hair: '#2E2A4F', shirt: '#E2557A', bg: '#FCE7F3', hairStyle: 'long' },

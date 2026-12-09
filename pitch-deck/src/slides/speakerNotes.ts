@@ -146,19 +146,23 @@ export const SLIDES_META: SlideMeta[] = [
     shortTitle: 'Product',
     timing: '3:20 – 4:05',
     theme: 'light',
+    steps: 3,
     speakerNote:
       'Here’s how it works. Noa asks: who pays for Uri’s specialist? CoverOS answers in order: Maccabi Sheli first, about ₪500, then Migdal tops up ₪1,000 — with the exact clauses. After the visit, she writes: I want a refund. She uploads the receipt. CoverOS checks the Maccabi letter and the waiting period, and calculates the Migdal refund in code: ₪1,000. Noa approves — and it’s submitted. That’s ₪1,500 back, instead of the drawer. And on another day, Noa asks about a specialist for her own lower back. Migdal has a personal exclusion — but CoverOS finds that her Phoenix work plan covers it, before she pays.',
     beats: [
       {
+        step: 0,
         cue: '1 · Ask Before You Pay',
         text: 'Here’s how it works. Noa asks: who pays for Uri’s specialist? CoverOS answers in order: **Maccabi Sheli first**, about ₪500, then **Migdal tops up ₪1,000** — with the exact clauses.',
       },
       {
-        cue: '2 · Claim in a Minute',
+        step: 1,
+        cue: 'CLICK → 2 · Claim in a Minute',
         text: 'After the visit, she writes: I want a refund. She uploads the receipt. CoverOS checks the Maccabi letter and the waiting period, and calculates the **Migdal refund in code: ₪1,000**. Noa approves — and it’s submitted. That’s **₪1,500 back**, instead of the drawer.',
       },
       {
-        cue: 'Side Case · Noa’s Back',
+        step: 2,
+        cue: 'CLICK → Side Case · Noa’s Back',
         text: 'And on another day, Noa asks about a specialist for her own lower back. Migdal has a **personal exclusion** — but CoverOS finds that her **Phoenix work plan covers it**, **before** she pays.',
       },
     ],

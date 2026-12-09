@@ -105,7 +105,7 @@ const CheckRow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 /* ---------- Main window: Uri's case ---------- */
-const AppWindow: React.FC = () => (
+const AppWindow: React.FC<{ step: number }> = ({ step }) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
     animate={{ opacity: 1, y: 0 }}
@@ -178,7 +178,7 @@ const AppWindow: React.FC = () => (
       </div>
 
       {/* Claim as a conversation: ask → upload → check → submit → ✓ */}
-      <div style={{ padding: '18px 18px', display: 'flex', flexDirection: 'column', gap: 11, background: '#FCFDFE' }}>
+      <motion.div animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 10 }} transition={{ duration: 0.35 }} style={{ padding: '18px 18px', display: 'flex', flexDirection: 'column', gap: 11, background: '#FCFDFE' }}>
         <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '0.07em', color: '#2563EB' }}>2 · CLAIM IN A MINUTE</div>
         <UserBubble>“I want a refund for Uri’s visit”</UserBubble>
 
@@ -273,17 +273,17 @@ const AppWindow: React.FC = () => (
             <CheckCircle2 size={16} /> Submitted
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   </motion.div>
 );
 
 /* ---------- Side card: a separate day, Noa's own back ---------- */
-const BackCase: React.FC = () => (
+const BackCase: React.FC<{ step: number }> = ({ step }) => (
   <motion.div
     initial={{ opacity: 0, y: 16 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.22 }}
+    animate={{ opacity: step >= 2 ? 1 : 0, y: step >= 2 ? 0 : 16 }}
+    transition={{ duration: 0.35 }}
     style={{
       background: '#FFFFFF',
       border: '1px solid var(--border-strong)',
@@ -345,7 +345,7 @@ const BackCase: React.FC = () => (
   </motion.div>
 );
 
-export const Slide6Product: React.FC = () => (
+export const Slide6Product: React.FC<{ step?: number }> = ({ step = 99 }) => (
   <div>
     <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
       <Layers size={14} />
@@ -369,8 +369,8 @@ export const Slide6Product: React.FC = () => (
     </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2.05fr) minmax(0, 1fr)', gap: 18, alignItems: 'stretch' }}>
-      <AppWindow />
-      <BackCase />
+      <AppWindow step={step} />
+      <BackCase step={step} />
     </div>
   </div>
 );

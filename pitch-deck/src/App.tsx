@@ -320,7 +320,7 @@ export default function App() {
       case 4:
         return <Slide5Solution />;
       case 5:
-        return <Slide6Product />;
+        return <Slide6Product step={slideStep} />;
       case 6:
         return <Slide7Vision />;
       default:
