@@ -363,6 +363,7 @@ html, body, #root {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
+  padding-right: 0.08em;
   background: linear-gradient(120deg, var(--cobalt) 0%, var(--cerulean) 55%, var(--indigo) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -555,5 +556,302 @@ html, body, #root {
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }
+  .print-slide-inner * {
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Decorative layers keep their intended softness in print */
+  .print-slide-inner .cover-wave { opacity: 0.25 !important; }
+  .print-slide-inner .silk-strand { opacity: 0.8 !important; }
+  .print-slide-inner .silk-shimmer,
+  .print-slide-inner .screen-only { display: none !important; }
+  /* Chrome PDF draws a hairline box around background-clip:text — use solid ink in print */
+  .print-slide-inner .slide-h1 .serif-accent,
+  .print-slide-inner .gradient-num {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--cobalt) !important;
+  }
+  .print-slide-page.is-dark .slide-h1 .serif-accent {
+    color: #60A5FA !important;
+  }
+  .print-slide-inner .gradient-num { color: #1D4ED8 !important; }
+}
+
+/* Shared gradient numeral (problem slide) */
+.gradient-num {
+  background: linear-gradient(120deg, #0B1324 0%, #1D4ED8 60%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Bespoke avatar micro-motion (live only) ---------- */
+.av-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: avBlink 5.2s infinite;
+}
+@keyframes avBlink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.12); }
+}
+.av-breathe {
+  animation: avBreathe 4.6s ease-in-out infinite;
+}
+@keyframes avBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.4px); }
+}
+.av-sweat {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: avSweat 2.4s ease-in infinite;
+}
+@keyframes avSweat {
+  0%, 30% { transform: translateY(0) scale(0.85); }
+  70% { transform: translateY(5px) scale(1); }
+  100% { transform: translateY(5px) scale(1); }
+}
+
+/* Paper receipt (Slide 2 storyboard) */
+.receipt {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px 10px 4px 4px;
+  padding: 9px 13px 11px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  position: relative;
+}
+.receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  background: linear-gradient(-45deg, transparent 4px, #FFFFFF 0) 0 0 / 8px 6px repeat-x,
+    linear-gradient(45deg, transparent 4px, #FFFFFF 0) 0 0 / 8px 6px repeat-x;
+}
+
+/* Solid, print-safe numerals (no background-clip hairlines) */
+.static-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Calm pass: less ornament across the deck ---------- */
+.ambient-grid { display: none; }
+.bloom { opacity: 0.22 !important; }
+.slide-h1 .serif-accent,
+.is-dark .slide-h1 .serif-accent {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--cobalt);
+}
+.is-dark .slide-h1 .serif-accent { color: #60A5FA; }
+.glass-card {
+  backdrop-filter: none;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.dark-card { box-shadow: none; }
+.pulse-dot { animation: none; box-shadow: none; }
+
+/* ---------- Live Presenter Notes Console ---------- */
+.presenter-shell {
+  width: 100vw;
+  height: 100vh;
+  background: #070D1A;
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.presenter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.presenter-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #E2E8F0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.presenter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  color: #E2E8F0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.presenter-btn:hover {
+  border-color: #38BDF8;
+  color: #FFFFFF;
+  background: rgba(37, 99, 235, 0.28);
+}
+
+.presenter-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.presenter-icon-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 59, 0.8);
+  color: #E2E8F0;
+  cursor: pointer;
+}
+
+.presenter-icon-mini:hover {
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+.presenter-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 20px;
+  padding: 20px 24px;
+  overflow: hidden;
+}
+
+.presenter-script-pane {
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.presenter-side-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.presenter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: rgba(15, 23, 42, 0.95);
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.presenter-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.65);
+  color: #CBD5E1;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.presenter-jump-btn:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #FFFFFF;
+}
+
+.presenter-jump-btn.active {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+.presenter-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.9);
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.presenter-nav-btn:hover:not(:disabled) {
+  border-color: #38BDF8;
+}
+
+.presenter-nav-btn.primary {
+  background: #2563EB;
+  border-color: #60A5FA;
+}
+
+.presenter-nav-btn.primary:hover:not(:disabled) {
+  background: #1D4ED8;
+}
+
+@media (max-width: 900px) {
+  .presenter-shell {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .presenter-grid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    flex: none;
+    padding: 14px;
+  }
+  .presenter-script-pane,
+  .presenter-side-pane {
+    overflow: visible;
+    padding-right: 0;
   }
 }

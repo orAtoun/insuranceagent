@@ -1,175 +1,133 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HeartPulse, Users, Plane, Home, Car, Compass, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { HeartPulse, ArrowRight, Compass, Check } from 'lucide-react';
+import { Avatar, PersonId } from './avatars';
 
-const STEPS = [
-  {
-    phase: 'P0 · NOW',
-    title: 'Private Health',
-    color: '#2563EB',
-    bg: '#EFF6FF',
-    heightOffset: 56,
-    chips: ['Cited Q&A', 'Claim Packets', 'HMO + Private'],
-  },
-  {
-    phase: 'P1 · NEXT',
-    title: 'Household Health',
-    color: '#0EA5E9',
-    bg: '#F0F9FF',
-    heightOffset: 28,
-    chips: ['Claims History', 'Double-Spend Audit', 'Event Calendar'],
-  },
-  {
-    phase: 'P2 · VISION',
-    title: 'All Family Insurance',
-    color: '#4F46E5',
-    bg: '#EEF2FF',
-    heightOffset: 0,
-    chips: ['Travel', 'Home', 'Auto'],
-  },
+const FOUNDERS: { id: PersonId; name: string; role: string; color: string }[] = [
+  { id: 'or', name: 'Or', role: 'Product', color: '#2563EB' },
+  { id: 'yuval', name: 'Yuval', role: 'Finance', color: '#0EA5E9' },
+  { id: 'sergey', name: 'Sergey', role: 'GCP Sales', color: '#4F46E5' },
 ];
+
+const Pillar: React.FC<{
+  idx: number;
+  badge: string;
+  title: string;
+  color: string;
+  bg: string;
+  children: React.ReactNode;
+}> = ({ idx, badge, title, color, bg, children }) => (
+  <motion.div
+    className="glass-card"
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.1 + idx * 0.12 }}
+    style={{ padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}
+  >
+    <span className="mono" style={{ alignSelf: 'flex-start', fontSize: 12, fontWeight: 800, color, background: bg, padding: '4px 11px', borderRadius: 99 }}>
+      {badge}
+    </span>
+    <div style={{ fontSize: 21, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.15 }}>{title}</div>
+    {children}
+  </motion.div>
+);
+
+const Points: React.FC<{ items: string[]; color: string }> = ({ items, color }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    {items.map((t) => (
+      <div key={t} style={{ display: 'flex', gap: 8, fontSize: 14.2, fontWeight: 600, color: 'var(--ink-secondary)', lineHeight: 1.38 }}>
+        <Check size={16} strokeWidth={3} color={color} style={{ flexShrink: 0, marginTop: 2 }} />
+        <span>{t}</span>
+      </div>
+    ))}
+  </div>
+);
 
 export const Slide7Vision: React.FC = () => {
   return (
     <div>
       <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
         <Compass size={14} />
-        08 · Vision &amp; Expansion
+        07 · Why Us &amp; Vision
       </motion.div>
 
-      <motion.h1
-        className="slide-h1"
-        style={{ marginBottom: 28 }}
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        Start with health.{' '}
-        <span className="serif-accent">Own the household.</span>
+      <motion.h1 className="slide-h1" style={{ marginBottom: 26 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+        Why us, and where we’re going
       </motion.h1>
 
-      {/* Ascending 3-Step Visual Staircase */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, alignItems: 'end', marginBottom: 26 }}>
-        {STEPS.map((s, idx) => (
-          <motion.div
-            key={s.phase}
-            className="glass-card"
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.14 + idx * 0.14 }}
-            style={{
-              padding: '26px 26px 24px 26px',
-              marginTop: s.heightOffset,
-              borderTop: `6px solid ${s.color}`,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 18,
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span
-                className="mono"
-                style={{
-                  fontSize: 13,
-                  fontWeight: 800,
-                  color: s.color,
-                  background: s.bg,
-                  padding: '5px 12px',
-                  borderRadius: 99,
-                }}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginBottom: 20 }}>
+        <Pillar idx={0} badge="THE TEAM" title="Product + Finance + Sales" color="#2563EB" bg="#EFF6FF">
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginTop: 2 }}>
+            {FOUNDERS.map((f, i) => (
+              <motion.div
+                key={f.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+                style={{ flex: 1, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
               >
-                {s.phase}
-              </span>
+                <Avatar who={f.id} mood="happy" size={58} ring={f.color} ringWidth={2} shadow={false} />
+                <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--ink)', marginTop: 6, lineHeight: 1.1 }}>{f.name}</div>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: f.color, marginTop: 2, whiteSpace: 'nowrap' }}>{f.role}</div>
+              </motion.div>
+            ))}
+          </div>
+        </Pillar>
 
-              <div style={{ display: 'flex', gap: 8, color: s.color }}>
-                {idx === 0 && <HeartPulse size={28} />}
-                {idx === 1 && <Users size={28} />}
-                {idx === 2 && (
-                  <>
-                    <Plane size={24} />
-                    <Home size={24} />
-                    <Car size={24} />
-                  </>
-                )}
-              </div>
-            </div>
+        <Pillar idx={1} badge="BUSINESS MODEL" title="Zero Commission Conflict" color="#059669" bg="#ECFDF5">
+          <Points
+            color="#059669"
+            items={[
+              'Family subscription or employer benefit',
+              'No insurer kickbacks — always on the family’s side',
+            ]}
+          />
+        </Pillar>
 
-            <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--ink)', letterSpacing: '-0.025em', lineHeight: 1.1 }}>
-              {s.title}
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {s.chips.map((chip) => (
-                <span
-                  key={chip}
-                  style={{
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: 'var(--ink)',
-                    background: s.bg,
-                    border: `1.5px solid ${s.color}33`,
-                    padding: '7px 13px',
-                    borderRadius: 11,
-                  }}
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+        <Pillar idx={2} badge="HEAD START" title="Already Built & Tested" color="#4F46E5" bg="#EEF2FF">
+          <Points
+            color="#4F46E5"
+            items={[
+              'Working bilingual prototype (Hebrew + English)',
+              'Tested on real Migdal, Phoenix & Maccabi Sheli policies',
+            ]}
+          />
+        </Pillar>
       </div>
 
-      {/* Bottom Closing Bar */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.55 }}
+        transition={{ delay: 0.45 }}
         style={{
           borderRadius: 20,
-          padding: '20px 30px',
-          background: 'linear-gradient(135deg, #091226 0%, #162E61 60%, #1D4ED8 100%)',
+          padding: '16px 24px',
+          background: '#0B1324',
           color: '#FFFFFF',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: 20,
-          boxShadow: '0 18px 44px rgba(29, 78, 216, 0.26)',
-        }}
+          gap: 16,
+                  }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div
-            style={{
-              width: 46,
-              height: 46,
-              borderRadius: 14,
-              background: 'rgba(56, 189, 248, 0.2)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#7DD3FC',
-              flexShrink: 0,
-            }}
-          >
-            <ShieldCheck size={26} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(56,189,248,0.24)', padding: '8px 12px', borderRadius: 12, fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap' }}>
+            <HeartPulse size={17} color="#7DD3FC" />
+            Now: Use existing health plans
           </div>
-          <div>
-            <div style={{ fontSize: 20, fontWeight: 800 }}>
-              Zero Commission Conflict
-            </div>
-            <div style={{ fontSize: 15, color: '#BAE6FD', marginTop: 2 }}>
-              Subscription or Employer Benefit &middot; 100% on the family’s side
-            </div>
+          <ArrowRight size={17} color="#7DD3FC" />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(255,255,255,0.12)', padding: '8px 12px', borderRadius: 12, fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap' }}>
+            Next: Scan &amp; match better policies
+          </div>
+          <ArrowRight size={17} color="#7DD3FC" />
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: 'rgba(255,255,255,0.12)', padding: '8px 12px', borderRadius: 12, fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap' }}>
+            Then: Travel · Home · Car
           </div>
         </div>
 
         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 22, fontWeight: 800 }}>
-            CoverOS
-            <ArrowUpRight size={22} color="#7DD3FC" />
-          </div>
-          <div style={{ fontSize: 15, color: '#BAE6FD', marginTop: 2 }}>
-            Sergey &middot; Yuval &middot; Or
-          </div>
+          <div style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.1 }}>CoverOS</div>
+          <div style={{ fontSize: 13, color: '#BAE6FD', marginTop: 2, whiteSpace: 'nowrap' }}>Or &middot; Yuval &middot; Sergey</div>
         </div>
       </motion.div>
     </div>

@@ -34,9 +34,9 @@ const ROWS: Row[] = [
   },
   {
     name: 'CoverOS',
-    sub: 'Independent family insurance OS',
+    sub: 'Independent · whole family',
     highlight: true,
-    cols: ['yes', 'yes', 'yes', 'yes'],
+    cols: ['yes', 'yes', 'partial', 'yes'],
   },
 ];
 
@@ -110,23 +110,23 @@ export const Slide4Alternatives: React.FC = () => {
     <div>
       <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
         <Compass size={14} />
-        05 · Why Existing Tools Fail
+        04 · Why Existing Tools Fail
       </motion.div>
 
-      <motion.h1 className="slide-h1" style={{ marginBottom: 24 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-        No tool works for <span className="serif-accent">the family.</span>
+      <motion.h1 className="slide-h1" style={{ marginBottom: 18, fontSize: 'clamp(36px, 4.3vw, 60px)' }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+        Existing options don’t help the family
       </motion.h1>
 
       {/* Ultra-Clear Visual Comparison Grid (3-second comprehension) */}
-      <div className="glass-card" style={{ padding: '22px 26px', overflow: 'hidden' }}>
+      <div className="glass-card" style={{ padding: '16px 22px', overflow: 'hidden' }}>
         {/* Table Header */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.45fr repeat(4, 1fr)',
+            gridTemplateColumns: '1.75fr repeat(4, 1fr)',
             gap: 12,
             alignItems: 'center',
-            padding: '0 18px 16px 18px',
+            padding: '0 18px 12px 18px',
             borderBottom: '1.5px solid #E2E8F0',
           }}
         >
@@ -150,7 +150,7 @@ export const Slide4Alternatives: React.FC = () => {
         </div>
 
         {/* Rows */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
           {ROWS.map((r, idx) => (
             <motion.div
               key={r.name}
@@ -159,20 +159,21 @@ export const Slide4Alternatives: React.FC = () => {
               transition={{ delay: 0.1 + idx * 0.08 }}
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1.45fr repeat(4, 1fr)',
+                gridTemplateColumns: '1.75fr repeat(4, 1fr)',
                 gap: 12,
                 alignItems: 'center',
-                padding: r.highlight ? '16px 18px' : '13px 18px',
+                padding: r.highlight ? '12px 18px' : '9px 18px',
                 borderRadius: 16,
                 background: r.highlight
-                  ? 'linear-gradient(135deg, #2563EB 0%, #0EA5E9 55%, #4F46E5 100%)'
+                  ? '#2563EB'
                   : '#FFFFFF',
                 color: r.highlight ? '#FFFFFF' : 'var(--ink)',
                 border: r.highlight ? 'none' : '1.5px solid #E2E8F0',
-                boxShadow: r.highlight ? '0 16px 38px rgba(37, 99, 235, 0.34)' : 'none',
+                boxShadow: 'none',
               }}
             >
-              <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: r.highlight ? 20 : 18, fontWeight: 800 }}>
                   {r.highlight && <ShieldCheck size={21} />}
                   {r.name}
@@ -183,10 +184,12 @@ export const Slide4Alternatives: React.FC = () => {
                     fontWeight: 600,
                     color: r.highlight ? 'rgba(255,255,255,0.88)' : 'var(--ink-muted)',
                     marginTop: 2,
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {r.sub}
                 </div>
+               </div>
               </div>
 
               {r.cols.map((status, cIdx) => (

@@ -1,219 +1,106 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { TrendingUp, Copy, Coins } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
-export const Slide3Market: React.FC = () => {
-  return (
-    <div>
-      <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
-        <TrendingUp size={14} />
-        04 · Market &amp; Financial Leakage
-      </motion.div>
+/*
+ * Two separate problems, each with its own sourced numbers:
+ *  1. Paying twice — duplicate coverage (Ministries of Finance & Health; Competition Authority interim report, July 2021, p.19: ~34% held excess cover)
+ *  2. Leaving money & care behind — Competition Authority interim report, July 2021, p.20: 70% of claimants with critical-illness compensation policies at
+ *     several companies claimed from only one (even when legally entitled to collect from all);
+ *     Midgam / ynet / Phoenix survey: 52% of Israelis barely know or don't know their medical rights (only 6% know them well) and 27% delayed/gave up on seeing a specialist due to bureaucracy.
+ * Each maps to the CoverOS tools on Slide 5 (Next: Track & audit / Now: Ask + Claim).
+ */
+const PROBLEMS = [
+  {
+    n: 1,
+    title: 'Paying twice',
+    lead: 'Families pay for two plans that cover the same thing.',
+    stats: [
+      { value: '₪1.5B', label: 'wasted every year on duplicate coverage', source: '₪1,300–₪2,000 per family · Ministries of Finance & Health' },
+      { value: '34%', label: 'of insured people held duplicate coverage', source: 'Competition Authority, 2021 (data 2012–2018)' },
+    ],
+    fix: 'CoverOS next: Track & audit',
+  },
+  {
+    n: 2,
+    title: 'Leaving money & care behind',
+    lead: 'Families don’t know their rights — or give up on bureaucracy.',
+    stats: [
+      { value: '70%', label: 'with cover at several insurers claimed from just one', source: 'Critical-illness claims (legally owed from all) · Competition Authority, 2021' },
+      { value: '27%', label: 'gave up on seeing a specialist because of the bureaucracy', source: '52% barely know their medical rights · Midgam / ynet survey' },
+    ],
+    fix: 'CoverOS now: Ask before you pay · Claim in a minute',
+  },
+];
 
-      <motion.h1
-        className="slide-h1"
-        style={{ marginBottom: 28 }}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        Pay <span className="serif-accent">twice.</span> Claim half.
-      </motion.h1>
+export const Slide3Market: React.FC = () => (
+  <div>
+    <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
+      <TrendingUp size={14} />
+      03 · The Market
+    </motion.div>
+    <motion.h1
+      className="slide-h1"
+      style={{ marginBottom: 10, fontSize: 'clamp(34px, 3.9vw, 54px)' }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.05 }}
+    >
+      Noa &amp; Amit are not alone
+    </motion.h1>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.1 }}
+      style={{ fontSize: 18, fontWeight: 500, color: '#CBD5E1', marginBottom: 6 }}
+    >
+      Israelis spend <strong style={{ color: '#38BDF8' }}>₪17.9B a year</strong> on private health insurance{' '}
+      <span className="mono" style={{ fontSize: 12, color: '#94A3B8' }}>(CMA, 2024)</span> — and lose money in two ways:
+    </motion.div>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.12 }}
+      style={{ fontSize: 15, fontWeight: 600, color: '#7DD3FC', marginBottom: 18 }}
+    >
+      Our market: every Israeli family with a private health plan
+    </motion.div>
 
-      {/* Top Row: 3 Verified Monumental Data Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 22, marginBottom: 22 }}>
-        {/* Card 1: ₪17.9B Market */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
+      {PROBLEMS.map((p, i) => (
         <motion.div
+          key={p.title}
           className="dark-card"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+          transition={{ delay: 0.15 + i * 0.12 }}
+          style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}
         >
           <div>
-            <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: '-0.04em', color: '#38BDF8', lineHeight: 1 }}>
-              ₪17.9B
+            <div className="mono" style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.07em', color: '#FBBF24', textTransform: 'uppercase' }}>
+              Problem {p.n}
             </div>
-            <div style={{ fontSize: 18.5, fontWeight: 700, color: '#F8FAFC', marginTop: 10 }}>
-              Israel private health market
-            </div>
+            <div style={{ fontSize: 26, fontWeight: 800, color: '#F8FAFC', marginTop: 2 }}>{p.title}</div>
+            <div style={{ fontSize: 15, fontWeight: 500, color: '#CBD5E1', marginTop: 4, lineHeight: 1.4 }}>{p.lead}</div>
           </div>
 
-          <div style={{ marginTop: 20 }}>
-            <div style={{ display: 'flex', height: 11, borderRadius: 99, overflow: 'hidden', gap: 3 }}>
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: '57%' }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                style={{ background: '#38BDF8', borderRadius: '99px 0 0 99px' }}
-              />
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: '43%' }}
-                transition={{ duration: 0.8, delay: 0.45 }}
-                style={{ background: '#6366F1', borderRadius: '0 99px 99px 0' }}
-              />
-            </div>
-            <div className="mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#94A3B8', marginTop: 8 }}>
-              <span>57% Personal · 43% Work</span>
-              <span>CMA 2024</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 2: >90% of Private Holders ALSO Hold HMO Supplemental */}
-        <motion.div
-          className="dark-card"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          style={{ padding: '26px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-            <div>
-              <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: '-0.04em', color: '#60A5FA', lineHeight: 1 }}>
-                &gt;90%
+          {p.stats.map((st) => (
+            <div key={st.label} style={{ display: 'flex', alignItems: 'center', gap: 14, paddingTop: 12, borderTop: '1px solid rgba(148,163,184,0.16)' }}>
+              {st.value && (
+                <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: '-0.03em', color: '#FBBF24', lineHeight: 1, minWidth: 112, whiteSpace: 'nowrap' }}>
+                  {st.value}
+                </div>
+              )}
+              <div>
+                <div style={{ fontSize: 15.5, fontWeight: 700, color: '#F1F5F9', lineHeight: 1.3 }}>{st.label}</div>
+                <div className="mono" style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 3 }}>{st.source}</div>
               </div>
-              <div style={{ fontSize: 18.5, fontWeight: 700, color: '#F8FAFC', marginTop: 10, lineHeight: 1.25 }}>
-                of private holders also pay for HMO plans
-              </div>
             </div>
-            <svg width="78" height="54" viewBox="0 0 86 58" style={{ flexShrink: 0 }}>
-              <motion.circle
-                cx="30"
-                cy="29"
-                r="22"
-                fill="rgba(56, 189, 248, 0.32)"
-                stroke="#38BDF8"
-                strokeWidth="2"
-                animate={{ cx: [24, 33, 30] }}
-                transition={{ duration: 1.2, delay: 0.35 }}
-              />
-              <motion.circle
-                cx="54"
-                cy="29"
-                r="22"
-                fill="rgba(99, 102, 241, 0.38)"
-                stroke="#818CF8"
-                strokeWidth="2"
-                animate={{ cx: [60, 51, 54] }}
-                transition={{ duration: 1.2, delay: 0.35 }}
-              />
-            </svg>
-          </div>
-          <div className="mono" style={{ fontSize: 12, color: '#94A3B8', marginTop: 18 }}>
-            Maccabi Gold / Clalit &middot; State Comptroller
-          </div>
-        </motion.div>
+          ))}
 
-        {/* Card 3: ₪1.5B/yr Wasted on Overlapping Coverage */}
-        <motion.div
-          className="dark-card"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          style={{
-            padding: '26px 28px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            borderColor: 'rgba(245, 158, 11, 0.35)',
-          }}
-        >
-          <div>
-            <div style={{ fontSize: 62, fontWeight: 800, letterSpacing: '-0.04em', color: '#FBBF24', lineHeight: 1 }}>
-              ₪1.5B
-            </div>
-            <div style={{ fontSize: 18.5, fontWeight: 700, color: '#FEF3C7', marginTop: 10 }}>
-              Wasted / yr on overlap
-            </div>
-          </div>
-
-          <div className="mono" style={{ fontSize: 12.5, color: '#FDE68A', marginTop: 20 }}>
-            ₪1,300–₪2,000 / family &middot; Ministry of Finance
-          </div>
+          <div style={{ marginTop: 'auto', fontSize: 13.5, fontWeight: 700, color: '#7DD3FC' }}>→ {p.fix}</div>
         </motion.div>
-      </div>
-
-      {/* Bottom Row: Two Verified Financial Leak Banners */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
-        <motion.div
-          className="dark-card"
-          initial={{ opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.45 }}
-          style={{
-            padding: '22px 26px',
-            borderColor: 'rgba(245, 158, 11, 0.4)',
-            background: 'linear-gradient(135deg, rgba(217, 119, 6, 0.16) 0%, rgba(15, 25, 48, 0.85) 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 18,
-          }}
-        >
-          <div
-            style={{
-              width: 54,
-              height: 54,
-              borderRadius: 15,
-              background: 'rgba(245, 158, 11, 0.2)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#FBBF24',
-              flexShrink: 0,
-            }}
-          >
-            <Copy size={26} />
-          </div>
-          <div>
-            <div style={{ fontSize: 21, fontWeight: 800, color: '#FEF3C7' }}>
-              Leak 1 · Double Spend
-            </div>
-            <div style={{ fontSize: 15.5, fontWeight: 600, color: '#CBD5E1', marginTop: 4 }}>
-              <strong>1 in 3</strong> carry 2+ commercial policies &middot; Pay twice, collect once
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="dark-card"
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.54 }}
-          style={{
-            padding: '22px 26px',
-            borderColor: 'rgba(234, 88, 12, 0.44)',
-            background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.18) 0%, rgba(15, 25, 48, 0.85) 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: 18,
-          }}
-        >
-          <div
-            style={{
-              width: 54,
-              height: 54,
-              borderRadius: 15,
-              background: 'rgba(234, 88, 12, 0.22)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#FB923C',
-              flexShrink: 0,
-            }}
-          >
-            <Coins size={26} />
-          </div>
-          <div>
-            <div style={{ fontSize: 21, fontWeight: 800, color: '#FFEDD5' }}>
-              Leak 2 · Unclaimed Reimbursements
-            </div>
-            <div style={{ fontSize: 15.5, fontWeight: 600, color: '#CBD5E1', marginTop: 4 }}>
-              Only <strong>~₪9B of ₪17.9B</strong> paid back (CMA) &middot; 2.9 kids &middot; 7 visits/yr
-            </div>
-          </div>
-        </motion.div>
-      </div>
+      ))}
     </div>
-  );
-};
+  </div>
+);

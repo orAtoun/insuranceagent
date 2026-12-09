@@ -1,484 +1,376 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  MessageSquareText,
-  Receipt,
-  Radar,
-  CalendarClock,
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Bell,
-  Layers,
-  Clock,
-  Send,
-  Wallet,
-} from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Layers, Send, Check, AlertTriangle, ShieldCheck, Paperclip, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Avatar } from './avatars';
 
-const MODES = [
-  { id: 'qa', label: '1. Instant Q&A', icon: MessageSquareText },
-  { id: 'tracking', label: '2. Claims & History', icon: Receipt },
-  { id: 'audit', label: '3. Audit & Alerts', icon: Radar },
-  { id: 'calendar', label: '4. Event Planner', icon: CalendarClock },
-] as const;
+/*
+ * Slide 6 — the working prototype, shown as a real product screen.
+ *  Main window: Uri's case — Noa asks who pays → ordered answer with citations → ready claim packet she approves.
+ *  Side card:   a separate day — Noa's own lower-back question → personal exclusion caught before she pays.
+ */
 
-type ModeId = (typeof MODES)[number]['id'];
+const BrandDot: React.FC<{ size?: number }> = ({ size = 30 }) => (
+  <div
+    style={{
+      width: size,
+      height: size,
+      borderRadius: size * 0.3,
+      background: '#2563EB',
+      color: '#fff',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
+    }}
+  >
+    <ShieldCheck size={size * 0.56} />
+  </div>
+);
 
-export const Slide6Product: React.FC = () => {
-  const [active, setActive] = useState<ModeId>('qa');
+const UserBubble: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', gap: 8 }}>
+    <div
+      style={{
+        background: '#2563EB',
+        color: '#fff',
+        padding: '11px 16px',
+        borderRadius: '18px 18px 4px 18px',
+        fontSize: 16.5,
+        fontWeight: 700,
+        lineHeight: 1.35,
+      }}
+    >
+      {children}
+    </div>
+    <Avatar who="noa" mood="neutral" size={32} shadow={false} ring="#FBCFE8" />
+  </div>
+);
 
-  return (
+const Cite: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span
+    className="mono"
+    style={{ fontSize: 11.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '2px 7px', borderRadius: 6 }}
+  >
+    {children}
+  </span>
+);
+
+const StepRow: React.FC<{ n: number; title: string; sub: string }> = ({ n, title, sub }) => (
+  <div style={{ display: 'flex', gap: 11, alignItems: 'flex-start' }}>
+    <span
+      style={{
+        width: 24,
+        height: 24,
+        borderRadius: 99,
+        background: '#059669',
+        color: '#fff',
+        fontSize: 13,
+        fontWeight: 800,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        marginTop: 1,
+      }}
+    >
+      {n}
+    </span>
     <div>
-      {/* Header + 4 Big Mode Tabs */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 18, marginBottom: 22 }}>
-        <div>
-          <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
-            <Layers size={14} />
-            07 · Product in Motion
-          </motion.div>
-          <motion.h1
-            className="slide-h1"
-            style={{ fontSize: 'clamp(34px, 3.8vw, 52px)' }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            One workspace. <span className="serif-accent">Four superpowers.</span>
-          </motion.h1>
-        </div>
+      <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.25 }}>{title}</div>
+      <div style={{ fontSize: 13.5, fontWeight: 500, color: 'var(--ink-secondary)', marginTop: 2 }}>{sub}</div>
+    </div>
+  </div>
+);
 
-        <div
-          style={{
-            display: 'inline-flex',
-            background: 'rgba(255,255,255,0.92)',
-            border: '1.5px solid var(--border-strong)',
-            borderRadius: 14,
-            padding: 5,
-            gap: 5,
-          }}
-        >
-          {MODES.map((m) => {
-            const Icon = m.icon;
-            const sel = active === m.id;
-            return (
-              <button
-                key={m.id}
-                onClick={() => setActive(m.id)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '10px 15px',
-                  borderRadius: 10,
-                  border: 'none',
-                  background: sel ? 'linear-gradient(135deg, #2563EB, #0EA5E9)' : 'transparent',
-                  color: sel ? '#fff' : 'var(--ink)',
-                  fontSize: 14.5,
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                <Icon size={17} />
-                {m.label}
-              </button>
-            );
-          })}
+const CheckRow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 14.5, fontWeight: 600, color: 'var(--ink)' }}>
+    <span
+      style={{
+        width: 20,
+        height: 20,
+        borderRadius: 99,
+        background: '#ECFDF5',
+        border: '1.5px solid #6EE7B7',
+        color: '#059669',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+      }}
+    >
+      <Check size={12} strokeWidth={3.2} />
+    </span>
+    {children}
+  </div>
+);
+
+/* ---------- Main window: Uri's case ---------- */
+const AppWindow: React.FC = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.1 }}
+    style={{
+      background: '#FFFFFF',
+      border: '1px solid var(--border-strong)',
+      borderRadius: 18,
+      boxShadow: '0 18px 40px rgba(15, 23, 42, 0.08)',
+      overflow: 'hidden',
+      display: 'flex',
+      flexDirection: 'column',
+      minWidth: 0,
+    }}
+  >
+    {/* Window bar */}
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: '10px 16px',
+        background: '#F8FAFC',
+        borderBottom: '1px solid var(--border)',
+      }}
+    >
+      <div style={{ display: 'flex', gap: 6 }}>
+        {['#F87171', '#FBBF24', '#34D399'].map((c) => (
+          <span key={c} style={{ width: 10, height: 10, borderRadius: 99, background: c }} />
+        ))}
+      </div>
+      <BrandDot size={22} />
+      <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--ink)' }}>CoverOS</span>
+      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-muted)' }}>· Uri’s specialist visit</span>
+      <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: '#B45309' }}>
+        <Avatar who="uri" mood="happy" size={24} shadow={false} ring="#FDE68A" />
+        Uri, 5
+      </span>
+    </div>
+
+    {/* Body: chat | claim packet */}
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.08fr) minmax(0, 1fr)', flex: 1 }}>
+      {/* Chat */}
+      <div style={{ padding: '18px 18px', display: 'flex', flexDirection: 'column', gap: 14, borderRight: '1px solid var(--border)' }}>
+        <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '0.07em', color: '#2563EB' }}>1 · ASK BEFORE YOU PAY</div>
+        <UserBubble>“Who pays for Uri’s specialist?”</UserBubble>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+          <BrandDot size={30} />
+          <div
+            style={{
+              flex: 1,
+              background: '#F8FAFC',
+              border: '1px solid var(--border)',
+              borderRadius: '4px 16px 16px 16px',
+              padding: '13px 15px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 11,
+            }}
+          >
+            <div style={{ fontSize: 15.5, fontWeight: 700, color: '#047857' }}>Uri is covered. Do it in this order:</div>
+            <StepRow n={1} title="Maccabi Sheli first" sub="≈ ₪500 back + their decision letter" />
+            <StepRow n={2} title="Then Migdal tops up" sub="≈ ₪1,000 more" />
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <Cite>Migdal §2.3</Cite>
+              <Cite>Migdal §3.1.1</Cite>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Main Oversized Visual Demo Stage */}
-      <div className="glass-card" style={{ minHeight: 430, padding: '32px 36px', display: 'flex', alignItems: 'center' }}>
-        <AnimatePresence mode="wait">
-          {/* MODE 1: INSTANT Q&A (100% Pure English) */}
-          {active === 'qa' && (
-            <motion.div
-              key="qa"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              style={{ width: '100%', display: 'grid', gridTemplateColumns: '0.8fr 1.28fr', gap: 36, alignItems: 'center' }}
-            >
-              <div>
-                <span className="agent-pill" style={{ marginBottom: 16 }}>
-                  <span className="pulse-dot" />
-                  P0 · Cited Q&amp;A
-                </span>
-                <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.12, letterSpacing: '-0.025em', marginBottom: 18 }}>
-                  Ask before you pay.
-                  <br />
-                  <span style={{ color: '#2563EB' }}>Catch every trap.</span>
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  <span className="agent-pill">Exact Page Citation</span>
-                  <span className="agent-pill coral">Exclusion Guard</span>
-                  <span className="agent-pill emerald">Cross-Policy Route</span>
-                </div>
-              </div>
+      {/* Claim as a conversation: ask → upload → check → submit → ✓ */}
+      <div style={{ padding: '18px 18px', display: 'flex', flexDirection: 'column', gap: 11, background: '#FCFDFE' }}>
+        <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '0.07em', color: '#2563EB' }}>2 · CLAIM IN A MINUTE</div>
+        <UserBubble>“I want a refund for Uri’s visit”</UserBubble>
 
-              {/* Clean Oversized English Chat Visual */}
-              <div style={{ background: '#F8FAFC', border: '1.5px solid #CBD5E1', borderRadius: 20, padding: 24 }}>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
-                  <div
-                    style={{
-                      background: '#2563EB',
-                      color: '#fff',
-                      padding: '13px 20px',
-                      borderRadius: '18px 18px 4px 18px',
-                      fontSize: 18,
-                      fontWeight: 700,
-                    }}
-                  >
-                    “Child knee MRI (₪1,800) — are we covered?”
-                  </div>
-                </div>
+        {/* Uploaded receipt */}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', paddingRight: 40 }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 9,
+              padding: '8px 12px',
+              borderRadius: 12,
+              background: '#EFF6FF',
+              border: '1px solid #BFDBFE',
+              fontSize: 14,
+              fontWeight: 700,
+              color: '#1D4ED8',
+            }}
+          >
+            <Paperclip size={15} /> receipt.jpg · ₪1,800
+          </div>
+        </div>
 
-                {/* Live AI Trace Bar */}
-                <div
-                  className="mono"
-                  style={{
-                    fontSize: 13.5,
-                    fontWeight: 700,
-                    color: '#2563EB',
-                    background: 'rgba(37,99,235,0.08)',
-                    borderRadius: 10,
-                    padding: '9px 14px',
-                    marginBottom: 16,
-                  }}
-                >
-                  ✓ 3 Family Policies Scanned &nbsp;·&nbsp; ⚠ 2021 Knee Exclusion Found
-                </div>
+        {/* CoverOS checks and calculates */}
+        <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+          <BrandDot size={30} />
+          <div
+            style={{
+              flex: 1,
+              background: '#F8FAFC',
+              border: '1px solid var(--border)',
+              borderRadius: '4px 16px 16px 16px',
+              padding: '11px 13px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 7,
+            }}
+          >
+            <CheckRow>Maccabi letter attached</CheckRow>
+            <CheckRow>Waiting period passed</CheckRow>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginTop: 2 }}>
+              <span>
+                <span style={{ display: 'block', fontSize: 14.5, fontWeight: 800, color: '#047857' }}>Est. Migdal refund</span>
+                <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#047857' }}>calculated in code</span>
+              </span>
+              <span className="static-num" style={{ fontSize: 26, fontWeight: 800, color: '#047857' }}>₪1,000</span>
+            </div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#065F46', borderTop: '1px solid #D1FAE5', paddingTop: 6 }}>
+              ₪500 Maccabi + ₪1,000 Migdal = <strong>₪1,500 back</strong> of ₪1,800
+            </div>
+          </div>
+        </div>
 
-                {/* Big Visual Verdict */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: 12, alignItems: 'center' }}>
-                  <div style={{ background: '#FFF7ED', border: '2px solid #FB923C', borderRadius: 16, padding: 16 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, color: '#C2410C', fontWeight: 800, fontSize: 16.5 }}>
-                      <AlertTriangle size={19} />
-                      Blocked on Personal
-                    </div>
-                    <div className="mono" style={{ fontSize: 13, color: '#9A3412', marginTop: 6 }}>
-                      Addendum · Knee Exclusion
-                    </div>
-                  </div>
-
-                  <ArrowRight size={24} color="#2563EB" />
-
-                  <div style={{ background: '#ECFDF5', border: '2px solid #34D399', borderRadius: 16, padding: 16 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, color: '#047857', fontWeight: 800, fontSize: 16.5 }}>
-                      <CheckCircle2 size={19} />
-                      Use Dad’s Work Plan
-                    </div>
-                    <div className="mono" style={{ fontSize: 13, color: '#065F46', marginTop: 6 }}>
-                      No exclusions · §4.2 p.14
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* MODE 2: CONSUMER CLAIMS TRACKER & BENEFIT WALLET (No sales KPIs!) */}
-          {active === 'tracking' && (
-            <motion.div
-              key="tracking"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              style={{ width: '100%' }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 }}>
-                <div>
-                  <span className="agent-pill emerald" style={{ marginBottom: 10 }}>
-                    P0/P1 · Claims &amp; Benefit Wallet
-                  </span>
-                  <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.025em' }}>
-                    One place for every receipt, claim, and <span style={{ color: '#059669' }}>bank payout.</span>
-                  </div>
-                </div>
-
-                {/* Simple Household Remaining Benefits Pill */}
-                <div style={{ display: 'flex', gap: 12 }}>
-                  {[
-                    { label: 'Specialists Left', val: '2 of 4', pct: 50, color: '#2563EB' },
-                    { label: 'Child OT Used', val: '10 of 12', pct: 83, color: '#D97706' },
-                  ].map((b) => (
-                    <div
-                      key={b.label}
-                      style={{
-                        background: '#F8FAFC',
-                        border: '1.5px solid #CBD5E1',
-                        borderRadius: 14,
-                        padding: '10px 16px',
-                        minWidth: 168,
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, fontWeight: 700, marginBottom: 6 }}>
-                        <span>{b.label}</span>
-                        <span className="mono" style={{ color: b.color }}>{b.val}</span>
-                      </div>
-                      <div style={{ height: 8, background: '#E2E8F0', borderRadius: 99, overflow: 'hidden' }}>
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${b.pct}%` }}
-                          transition={{ duration: 0.7 }}
-                          style={{ height: '100%', background: b.color, borderRadius: 99 }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Clean 3-Column Claim Lifecycle Board: Ready → Waiting on Bank → Paid History */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
-                {[
-                  {
-                    stage: 'Ready to Send',
-                    icon: Send,
-                    color: '#2563EB',
-                    bg: '#EFF6FF',
-                    item: 'Child OT Session #10',
-                    amount: '₪380',
-                    note: 'Receipt + referral matched · 1-click approve',
-                  },
-                  {
-                    stage: 'Approved · Not Paid Yet!',
-                    icon: Clock,
-                    color: '#D97706',
-                    bg: '#FFFBEB',
-                    item: 'Pediatric Orthopedist',
-                    amount: '₪700',
-                    note: 'Approved 11 days ago · No bank deposit yet',
-                  },
-                  {
-                    stage: 'Paid & Archived',
-                    icon: Wallet,
-                    color: '#059669',
-                    bg: '#ECFDF5',
-                    item: 'Speech Therapy #4',
-                    amount: '₪280 Back',
-                    note: 'Deposited Oct 14 · Saved in family history',
-                  },
-                ].map((col, idx) => {
-                  const Icon = col.icon;
-                  return (
-                    <motion.div
-                      key={col.stage}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.08 }}
-                      style={{
-                        background: '#FFFFFF',
-                        border: `2px solid ${col.color}38`,
-                        borderTop: `6px solid ${col.color}`,
-                        borderRadius: 18,
-                        padding: 20,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        minHeight: 196,
-                      }}
-                    >
-                      <div>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 800, color: col.color, background: col.bg, padding: '5px 11px', borderRadius: 99, marginBottom: 14 }}>
-                          <Icon size={15} />
-                          {col.stage}
-                        </div>
-                        <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--ink)' }}>{col.item}</div>
-                        <div style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--ink-secondary)', marginTop: 6 }}>
-                          {col.note}
-                        </div>
-                      </div>
-
-                      <div className="mono" style={{ fontSize: 24, fontWeight: 800, color: col.color, marginTop: 14 }}>
-                        {col.amount}
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-
-          {/* MODE 3: DOUBLE-SPEND AUDIT & PROACTIVE ALERTS */}
-          {active === 'audit' && (
-            <motion.div
-              key="audit"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              style={{ width: '100%', display: 'grid', gridTemplateColumns: '0.82fr 1.25fr', gap: 36, alignItems: 'center' }}
-            >
-              <div style={{ textAlign: 'center' }}>
-                {/* Animated Radar Visual */}
-                <div style={{ position: 'relative', width: 156, height: 156, margin: '0 auto 20px auto' }}>
-                  <svg viewBox="0 0 160 160" width="156" height="156">
-                    <circle cx="80" cy="80" r="72" fill="#FFF7ED" stroke="rgba(234,88,12,0.22)" strokeWidth="2" />
-                    <circle cx="80" cy="80" r="46" fill="none" stroke="rgba(234,88,12,0.25)" strokeWidth="1.5" strokeDasharray="4 5" />
-                    <circle cx="80" cy="80" r="20" fill="rgba(234,88,12,0.16)" />
-                    <g style={{ transformOrigin: '80px 80px', animation: 'radarSpin 3.6s linear infinite' }}>
-                      <path d="M80 80 L80 8 A72 72 0 0 1 138 38 Z" fill="rgba(234,88,12,0.25)" />
-                      <line x1="80" y1="80" x2="80" y2="8" stroke="#EA580C" strokeWidth="2.5" />
-                    </g>
-                    <circle cx="114" cy="48" r="6" fill="#EA580C" />
-                    <circle cx="48" cy="108" r="5" fill="#D97706" />
-                  </svg>
-                </div>
-                <div style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.12 }}>
-                  Always-on <span style={{ color: '#EA580C' }}>Radar.</span>
-                </div>
-                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--ink-muted)', marginTop: 6 }}>
-                  Spots waste &middot; Never auto-cancels
-                </div>
-              </div>
-
-              {/* 3 Big Visual Alert Tiles */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                {[
-                  {
-                    badge: '-₪145 / mo',
-                    title: 'Duplicate Outpatient Rider',
-                    sub: 'Personal Plan overlaps Dad’s Work Group',
-                    color: '#EA580C',
-                    bg: '#FFF7ED',
-                  },
-                  {
-                    badge: '28 Days Left',
-                    title: '₪1,600 Expiring Benefit',
-                    sub: 'Annual allowance resets Dec 31',
-                    color: '#D97706',
-                    bg: '#FFFBEB',
-                  },
-                  {
-                    badge: 'Renewal Alert',
-                    title: 'Waiting Period Cleared',
-                    sub: 'Kid 3 now eligible · Review options',
-                    color: '#2563EB',
-                    bg: '#EFF6FF',
-                  },
-                ].map((a) => (
-                  <div
-                    key={a.title}
-                    style={{
-                      background: a.bg,
-                      border: `2px solid ${a.color}38`,
-                      borderLeft: `6px solid ${a.color}`,
-                      borderRadius: 16,
-                      padding: '16px 20px',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: 14,
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                      <Bell size={22} color={a.color} style={{ flexShrink: 0 }} />
-                      <div>
-                        <div style={{ fontSize: 19, fontWeight: 800, color: 'var(--ink)' }}>{a.title}</div>
-                        <div style={{ fontSize: 14.5, fontWeight: 600, color: 'var(--ink-secondary)', marginTop: 2 }}>{a.sub}</div>
-                      </div>
-                    </div>
-                    <span className="mono" style={{ fontSize: 15, fontWeight: 800, color: a.color, whiteSpace: 'nowrap' }}>
-                      {a.badge}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* MODE 4: LIFE-EVENT CALENDAR OPTIMIZER (Pure clear English — Maccabi Gold, Work Group, Personal) */}
-          {active === 'calendar' && (
-            <motion.div
-              key="calendar"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              style={{ width: '100%' }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-                <div>
-                  <span className="agent-pill" style={{ marginBottom: 10 }}>
-                    P1 · Pregnancy &amp; Surgery Calendar
-                  </span>
-                  <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.025em' }}>
-                    90% of tests are predictable. <span style={{ color: '#2563EB' }}>Route each one upfront.</span>
-                  </div>
-                </div>
-                <div
-                  style={{
-                    background: '#ECFDF5',
-                    border: '2px solid #34D399',
-                    borderRadius: 16,
-                    padding: '12px 22px',
-                    textAlign: 'center',
-                  }}
-                >
-                  <div className="mono" style={{ fontSize: 12, fontWeight: 700, color: '#059669' }}>MAX COVERAGE</div>
-                  <div style={{ fontSize: 30, fontWeight: 800, color: '#047857' }}>₪6,400</div>
-                </div>
-              </div>
-
-              {/* 4-Step Visual Horizontal Calendar Track */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
-                {[
-                  { date: 'FEB 10', wk: 'Week 12', test: 'NIPT + Genetics', route: 'Maccabi Gold', color: '#0EA5E9', bg: '#F0F9FF' },
-                  { date: 'MAR 04', wk: 'Week 15', test: 'Early Anatomy Scan', route: 'Dad’s Work Group', color: '#4F46E5', bg: '#EEF2FF' },
-                  { date: 'APR 22', wk: 'Week 22', test: 'Late Scan + OB/GYN', route: 'Personal Private', color: '#2563EB', bg: '#EFF6FF' },
-                  { date: 'AUG 20', wk: 'Postpartum', test: 'Recovery + Lactation', route: 'Maccabi Gold Balance', color: '#059669', bg: '#ECFDF5' },
-                ].map((step, i) => (
-                  <motion.div
-                    key={step.date}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                    style={{
-                      background: '#FFFFFF',
-                      border: `2px solid ${step.color}38`,
-                      borderTop: `6px solid ${step.color}`,
-                      borderRadius: 18,
-                      padding: 18,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      minHeight: 186,
-                    }}
-                  >
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                        <span className="mono" style={{ fontSize: 15, fontWeight: 800, color: step.color }}>
-                          {step.date}
-                        </span>
-                        <span className="mono" style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
-                          {step.wk}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 19, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.2 }}>
-                        {step.test}
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        marginTop: 16,
-                        padding: '9px 12px',
-                        borderRadius: 10,
-                        background: step.bg,
-                        color: step.color,
-                        fontSize: 14,
-                        fontWeight: 800,
-                        textAlign: 'center',
-                      }}
-                    >
-                      → {step.route}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Submit → done */}
+        <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 7,
+              padding: '10px 8px',
+              borderRadius: 11,
+              background: '#2563EB',
+              color: '#fff',
+              fontSize: 14,
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <Send size={14} /> Noa approves
+          </div>
+          <ArrowRight size={16} color="#64748B" style={{ flexShrink: 0 }} />
+          <div
+            style={{
+              flex: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 7,
+              padding: '10px 8px',
+              borderRadius: 11,
+              background: '#ECFDF5',
+              border: '1.5px solid #6EE7B7',
+              color: '#047857',
+              fontSize: 14,
+              fontWeight: 800,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <CheckCircle2 size={16} /> Submitted
+          </div>
+        </div>
       </div>
     </div>
-  );
-};
+  </motion.div>
+);
+
+/* ---------- Side card: a separate day, Noa's own back ---------- */
+const BackCase: React.FC = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.22 }}
+    style={{
+      background: '#FFFFFF',
+      border: '1px solid var(--border-strong)',
+      borderRadius: 18,
+      boxShadow: '0 18px 40px rgba(15, 23, 42, 0.08)',
+      padding: '18px 18px',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 14,
+      minWidth: 0,
+    }}
+  >
+    <div className="mono" style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: '0.07em', color: '#C2410C' }}>ANOTHER DAY · NOA’S BACK</div>
+    <UserBubble>“Is a specialist for my lower back covered?”</UserBubble>
+    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+      <BrandDot size={30} />
+      <div
+        style={{
+          flex: 1,
+          background: '#FFF7ED',
+          border: '1.5px solid #FDBA74',
+          borderRadius: '4px 16px 16px 16px',
+          padding: '13px 15px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 16, fontWeight: 800, color: '#C2410C' }}>
+          <AlertTriangle size={17} /> Not on Migdal
+        </div>
+        <div style={{ fontSize: 14.5, fontWeight: 600, color: '#9A3412', marginTop: 6, lineHeight: 1.45 }}>
+          Your Migdal policy has a personal exclusion for the lower back.
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 16, fontWeight: 800, color: '#047857', marginTop: 12 }}>
+          <CheckCircle2 size={17} /> Covered by Phoenix
+        </div>
+        <div style={{ fontSize: 14.5, fontWeight: 600, color: '#065F46', marginTop: 6, lineHeight: 1.45 }}>
+          Your work plan has no personal exclusions.
+        </div>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 9 }}>
+          <Cite>Noa’s Migdal exclusion</Cite>
+          <Cite>Phoenix group plan</Cite>
+        </div>
+      </div>
+    </div>
+    <div
+      style={{
+        marginTop: 'auto',
+        padding: '12px 14px',
+        borderRadius: 12,
+        background: '#F8FAFC',
+        border: '1px solid var(--border)',
+        fontSize: 15,
+        fontWeight: 700,
+        color: 'var(--ink)',
+        lineHeight: 1.4,
+      }}
+    >
+      Found the plan that pays, <span style={{ color: '#047857' }}>before</span> she paid out of pocket.
+    </div>
+  </motion.div>
+);
+
+export const Slide6Product: React.FC = () => (
+  <div>
+    <motion.div className="kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 13 }}>
+      <Layers size={14} />
+      06 · Product in Action &middot; Working Prototype Built
+    </motion.div>
+    <motion.h1
+      className="slide-h1"
+      style={{ fontSize: 'clamp(32px, 3.6vw, 50px)', marginBottom: 6 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      How Noa uses it today
+    </motion.h1>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.08 }}
+      style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink-secondary)', marginBottom: 18 }}
+    >
+      Two real cases from our working prototype.
+    </motion.div>
+
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2.05fr) minmax(0, 1fr)', gap: 18, alignItems: 'stretch' }}>
+      <AppWindow />
+      <BackCase />
+    </div>
+  </div>
+);
