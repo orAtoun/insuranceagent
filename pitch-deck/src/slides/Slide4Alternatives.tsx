@@ -36,7 +36,7 @@ const ROWS: Row[] = [
     name: 'CoverOS',
     sub: 'Independent · whole family',
     highlight: true,
-    cols: ['yes', 'yes', 'partial', 'yes'],
+    cols: ['yes', 'yes', 'yes', 'yes'],
   },
 ];
 
