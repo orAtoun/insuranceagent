@@ -6,7 +6,7 @@ import { Avatar, PersonId } from './avatars';
 const FOUNDERS: { id: PersonId; name: string; role: string; why: string; color: string }[] = [
   { id: 'or', name: 'Or', role: 'Product', why: 'Makes insurance simple enough for every family', color: '#2563EB' },
   { id: 'yuval', name: 'Yuval', role: 'Finance', why: 'Knows how policies, caps and payouts really work', color: '#0EA5E9' },
-  { id: 'sergey', name: 'Sergey', role: 'Sales · Google Cloud', why: 'Opens the door to employers, our fastest channel', color: '#4F46E5' },
+  { id: 'sergey', name: 'Sergey', role: 'GTM · Google Cloud', why: 'Builds our go-to-market and sales channels', color: '#4F46E5' },
 ];
 
 const Pillar: React.FC<{
