@@ -2,34 +2,24 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp } from 'lucide-react';
 
-/*
- * Two separate problems, each with its own sourced numbers:
- *  1. Paying twice — duplicate coverage (Ministries of Finance & Health; Competition Authority interim report, July 2021, p.19: ~34% held excess cover)
- *  2. Leaving money & care behind — Competition Authority interim report, July 2021, p.20: 70% of claimants with critical-illness compensation policies at
- *     several companies claimed from only one (even when legally entitled to collect from all);
- *     Midgam / ynet / Phoenix survey: 52% of Israelis barely know or don't know their medical rights (only 6% know them well) and 27% delayed/gave up on seeing a specialist due to bureaucracy.
- * Each maps to the CoverOS tools on Slide 5 (Next: Track & audit / Now: Ask + Claim).
- */
 const PROBLEMS = [
   {
     n: 1,
-    title: 'Paying twice',
-    lead: 'Families pay for two plans that cover the same thing.',
+    title: 'Paying for overlapping coverage',
     stats: [
-      { value: '₪1.5B', label: 'wasted every year on duplicate coverage', source: '₪1,300–₪2,000 per family · Ministries of Finance & Health' },
-      { value: '34%', label: 'of insured people held duplicate coverage', source: 'Competition Authority, 2021 (data 2012–2018)' },
+      { value: '40%', label: 'have both private and supplemental health insurance.', source: 'Israelis aged 20+ · CBS Social Survey, 2023' },
+      { value: '34%', label: 'had two or more policies covering the same thing.', source: 'Policyholders studied · Competition Authority · 2012–2018' },
     ],
-    fix: 'CoverOS next: Track & audit',
+    fix: 'Spot overlapping coverage',
   },
   {
     n: 2,
-    title: 'Leaving money & care behind',
-    lead: 'Families don’t know their rights — or give up on bureaucracy.',
+    title: 'People struggle to use their coverage',
     stats: [
-      { value: '70%', label: 'with cover at several insurers claimed from just one', source: 'Critical-illness claims (legally owed from all) · Competition Authority, 2021' },
-      { value: '27%', label: 'gave up on seeing a specialist because of the bureaucracy', source: '52% barely know their medical rights · Midgam / ynet survey' },
+      { value: '70%', label: 'claimed from just one insurer.', source: 'Critical illness claimants with multiple insurers · Competition Authority' },
+      { value: '27%', label: 'put off or skipped seeing a specialist because the process was too complicated.', source: 'Midgam / ynet / Phoenix survey' },
     ],
-    fix: 'CoverOS now: Ask before you pay · Claim in a minute',
+    fix: 'Find the right plan and prepare a claim',
   },
 ];
 
@@ -54,8 +44,8 @@ export const Slide3Market: React.FC = () => (
       transition={{ delay: 0.1 }}
       style={{ fontSize: 18, fontWeight: 500, color: '#CBD5E1', marginBottom: 22 }}
     >
-      Israelis spend <strong style={{ color: '#38BDF8' }}>₪17.9B a year</strong> on private health insurance{' '}
-      <span className="mono" style={{ fontSize: 12, color: '#94A3B8' }}>(CMA, 2024)</span> — and lose money in two ways:
+      <strong style={{ color: '#38BDF8' }}>₪17.9B</strong> in Israeli health insurance premiums in 2024{' '}
+      <span className="mono" style={{ fontSize: 12, color: '#94A3B8' }}>(CMA)</span>
     </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
@@ -73,7 +63,6 @@ export const Slide3Market: React.FC = () => (
               Problem {p.n}
             </div>
             <div style={{ fontSize: 26, fontWeight: 800, color: '#F8FAFC', marginTop: 2 }}>{p.title}</div>
-            <div style={{ fontSize: 15, fontWeight: 500, color: '#CBD5E1', marginTop: 4, lineHeight: 1.4 }}>{p.lead}</div>
           </div>
 
           {p.stats.map((st) => (
@@ -114,8 +103,8 @@ export const Slide3Market: React.FC = () => (
         GO-TO-MARKET
       </div>
       <div style={{ fontSize: 19, fontWeight: 800, color: '#F8FAFC' }}>
-        Start with families with 2+ kids
-        <span style={{ fontWeight: 500, color: '#CBD5E1' }}> — many plans, from several companies</span>
+        Families with 2+ kids
+        <span style={{ fontWeight: 500, color: '#CBD5E1' }}> and multiple plans</span>
       </div>
     </motion.div>
   </div>

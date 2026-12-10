@@ -78,19 +78,23 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend ₪17.9 billion a year on private health insurance. And families lose money in two ways. Problem one: paying twice. A third of insured people hold duplicate coverage — wasting ₪1.5 billion every year. Problem two: leaving money and care behind. The Competition Authority found that 70% of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with 27% actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
+      'In 2024, health insurance premiums in Israel totaled 17.9 billion shekels. In Israel, 40% of people aged 20 and up have both private and supplemental health insurance. A separate study found that about a third of policyholders had more than one policy for the same type of coverage. Among critical illness claimants with multiple insurers, 70% claimed from just one. In a separate survey, 27% said they put off or skipped seeing a specialist because the process was too complicated. We start with families with two or more kids and multiple plans. We help them see where plans overlap and how to claim.',
     beats: [
       {
-        cue: 'Market Size',
-        text: 'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend **₪17.9 billion a year** on private health insurance. And families lose money in two ways.',
+        cue: 'Market size',
+        text: 'In 2024, health insurance premiums in Israel totaled 17.9 billion shekels.',
       },
       {
-        cue: 'Problem 1 · Paying Twice',
-        text: '**Problem one: paying twice.** A third of insured people hold duplicate coverage — wasting **₪1.5 billion** every year.',
+        cue: 'Overlapping coverage',
+        text: 'In Israel, 40% of people aged 20 and up have both private and supplemental health insurance. A separate study found that about a third of policyholders had more than one policy for the same type of coverage.',
       },
       {
-        cue: 'Problem 2 · Leaving Money & Care Behind',
-        text: '**Problem two: leaving money and care behind.** The Competition Authority found that **70%** of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with **27%** actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
+        cue: 'People struggle to use their coverage',
+        text: 'Among critical illness claimants with multiple insurers, 70% claimed from just one. In a separate survey, 27% said they put off or skipped seeing a specialist because the process was too complicated.',
+      },
+      {
+        cue: 'Our starting point',
+        text: 'We start with families with two or more kids and multiple plans. We help them see where plans overlap and how to claim.',
       },
     ],
   },
