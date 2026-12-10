@@ -152,22 +152,22 @@ export const SLIDES_META: SlideMeta[] = [
     theme: 'light',
     steps: 3,
     speakerNote:
-      'Here’s how it works. Noa asks: who pays for Uri’s specialist? CoverOS answers in order: Maccabi Sheli first, about ₪500, then Migdal tops up ₪1,000 — with the exact clauses. After the visit, she writes: I want a refund. She uploads the receipt. CoverOS checks the Maccabi letter and the waiting period, and calculates the Migdal refund in code: ₪1,000. Noa approves — and it’s submitted. That’s ₪1,500 back, instead of the drawer. And on another day, Noa asks about a specialist for her own lower back. Migdal has a personal exclusion — but CoverOS finds that her Phoenix work plan covers it, before she pays.',
+      'So, I’ll quickly show you how CoverOS works. In this example, Noa asks whether Uri’s visit to a specialist is covered. CoverOS shows her which plan to contact first, how much she might get back, and where that information comes from in her policies. She starts with Maccabi Sheli, which could reimburse about 500 shekels. Then she can claim another 1,000 from Migdal. After the visit, Noa uploads the receipt. CoverOS checks the letter from Maccabi and the waiting period, then prepares the claim for her to review. Altogether, she could get about 1,500 shekels back. Later, Noa needs to see a specialist herself. Her Migdal policy excludes the visit, but CoverOS finds coverage through her Phoenix plan at work.',
     beats: [
       {
         step: 0,
         cue: '1 · Ask Before You Pay',
-        text: 'Here’s how it works. Noa asks: who pays for Uri’s specialist? CoverOS answers in order: **Maccabi Sheli first**, about ₪500, then **Migdal tops up ₪1,000** — with the exact clauses.',
+        text: 'So, I’ll quickly show you how CoverOS works. In this example, Noa asks whether Uri’s visit to a specialist is covered. CoverOS shows her which plan to contact first, how much she might get back, and where that information comes from in her policies. She starts with **Maccabi Sheli**, which could reimburse about **500 shekels**. Then she can claim another **1,000 from Migdal**.',
       },
       {
         step: 1,
         cue: 'CLICK → 2 · Claim in a Minute',
-        text: 'After the visit, she writes: I want a refund. She uploads the receipt. CoverOS checks the Maccabi letter and the waiting period, and calculates the **Migdal refund in code: ₪1,000**. Noa approves — and it’s submitted. That’s **₪1,500 back**, instead of the drawer.',
+        text: 'After the visit, Noa uploads the receipt. CoverOS checks the letter from Maccabi and the waiting period, then prepares the claim for her to review. Altogether, she could get about **1,500 shekels back**.',
       },
       {
         step: 2,
-        cue: 'CLICK → Side Case · Noa’s Back',
-        text: 'And on another day, Noa asks about a specialist for her own lower back. Migdal has a **personal exclusion** — but CoverOS finds that her **Phoenix work plan covers it**, **before** she pays.',
+        cue: 'CLICK → Side Case · Noa’s Own Specialist',
+        text: 'Later, Noa needs to see a specialist herself. Her Migdal policy **excludes the visit**, but CoverOS finds coverage through her **Phoenix plan at work**.',
       },
     ],
   },
@@ -178,19 +178,19 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '4:05 – 4:50',
     theme: 'light',
     speakerNote:
-      'Why us? I make complex things simple for consumers. Yuval knows how policies, caps and payouts really work. And Sergey leads go-to-market at Google Cloud — he builds our sales channels. We take no commission from insurers. Families or employers pay us — so we’re always on the family’s side. Today, we help families use the health insurance they already have. Next, with licensing in place, we match each family with better policies. Then travel, home, and car. No more receipts in the drawer. CoverOS: for every Noa and Amit. Thank you.',
+      'Just a quick word about the team. Or focuses on making the product easy to use. My background is in finance, so I focus on how the policy terms affect what people can actually get back. Sergey brings go-to-market experience from Google Cloud and focuses on how we reach customers. The idea is that families can subscribe directly, or employers can offer CoverOS as a benefit. We don’t take commissions from insurers. For now, we’re focused on helping families use the health insurance they already have. Later, once we have the right licensing, we’d like to help them find policies that fit their needs. We could eventually do the same for travel, home, and car insurance. That’s it from us. Thanks.',
     beats: [
       {
         cue: 'The Team',
-        text: 'Why us? **I** make complex things simple for consumers. **Yuval** knows how policies, caps and payouts really work. And **Sergey** leads go-to-market at Google Cloud — he builds our sales channels.',
+        text: 'Just a quick word about the team. **Or** focuses on making the product easy to use. My background is in **finance**, so I focus on how the policy terms affect what people can actually get back. **Sergey** brings go-to-market experience from **Google Cloud** and focuses on how we reach customers.',
       },
       {
         cue: 'Business Model',
-        text: 'We take **no commission from insurers**. Families or employers pay us — so we’re always on the family’s side.',
+        text: 'The idea is that **families can subscribe directly**, or **employers can offer CoverOS as a benefit**. We **don’t take commissions** from insurers.',
       },
       {
         cue: 'Vision & Close',
-        text: 'Today, we help families use the health insurance they already have. Next, **with licensing in place**, we match each family with better policies. Then travel, home, and car. **No more receipts in the drawer. CoverOS: for every Noa and Amit. Thank you.**',
+        text: 'For now, we’re focused on helping families use the health insurance they already have. Later, once we have the right licensing, we’d like to help them **find policies that fit their needs**. We could eventually do the same for **travel, home, and car insurance**. That’s it from us. Thanks.',
       },
     ],
   },
