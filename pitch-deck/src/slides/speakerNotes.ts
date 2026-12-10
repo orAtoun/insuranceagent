@@ -78,19 +78,23 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend ₪17.9 billion a year on private health insurance. And families lose money in two ways. Problem one: paying twice. A third of insured people have two policies covering the same thing — about ₪1.3 billion a year. Problem two: leaving money and care behind. The Competition Authority found that 70% of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with 27% actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
+      'In 2025, Israelis spent 19.6 billion shekels on health insurance. And through our research, we identified two major problems in this market. Problem one — paying twice. The Israeli Competition Authority found that around one in three privately insured people held overlapping insurance coverage. The Ministry of Finance estimated that overlapping surgical coverage alone cost Israeli households around 1.3 billion shekels a year. Problem two — leaving money and care behind. Even when people are entitled to compensation, they don’t always claim it. The Competition Authority found that 70% of people who filed a claim while holding critical illness policies with multiple insurers claimed from only one. On top of that, more than half of Israelis have very limited knowledge of their medical rights, and 27% have delayed or given up seeing a specialist because of the complexity of the process. We’re starting with families with two or more children, where managing multiple policies, insurance providers and medical needs can become particularly complicated.',
     beats: [
       {
         cue: 'Market Size',
-        text: 'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend **₪17.9 billion a year** on private health insurance. And families lose money in two ways.',
+        text: 'In 2025, Israelis spent **19.6 billion shekels** on health insurance. And through our research, we identified two major problems in this market.',
       },
       {
         cue: 'Problem 1 · Paying Twice',
-        text: '**Problem one: paying twice.** **A third of insured people** have two policies covering the same thing — about **₪1.3 billion a year**.',
+        text: '**Problem one — paying twice.** The Israeli Competition Authority found that around **one in three** privately insured people held overlapping insurance coverage. The Ministry of Finance estimated that overlapping surgical coverage alone cost Israeli households around **1.3 billion shekels a year**.',
       },
       {
         cue: 'Problem 2 · Leaving Money & Care Behind',
-        text: '**Problem two: leaving money and care behind.** The Competition Authority found that **70%** of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with **27%** actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
+        text: '**Problem two — leaving money and care behind.** Even when people are entitled to compensation, they don’t always claim it. The Competition Authority found that **70%** of people who filed a claim while holding critical illness policies with multiple insurers claimed from only one. On top of that, more than half of Israelis have very limited knowledge of their medical rights, and **27%** have delayed or given up seeing a specialist because of the complexity of the process.',
+      },
+      {
+        cue: 'Go-to-Market',
+        text: 'We’re starting with **families with two or more children**, where managing multiple policies, insurance providers and medical needs can become particularly complicated.',
       },
     ],
   },

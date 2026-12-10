@@ -16,8 +16,8 @@ const PROBLEMS = [
     title: 'Paying twice',
     lead: 'Families pay for two plans that cover the same thing.',
     stats: [
-      { value: '₪1.3B', label: 'a year spent on overlapping coverage', source: 'Ministry of Finance' },
-      { value: '34%', label: 'had two policies covering the same thing', source: 'Competition Authority, 2021' },
+      { value: '1 in 3', label: 'privately insured held overlapping coverage', source: 'Competition Authority, 2021' },
+      { value: '₪1.3B', label: 'a year on overlapping surgical coverage alone', source: 'Ministry of Finance' },
     ],
     fix: 'CoverOS next: Track & audit',
   },
@@ -27,7 +27,7 @@ const PROBLEMS = [
     lead: 'Families don’t know their rights — or give up on bureaucracy.',
     stats: [
       { value: '70%', label: 'with cover at several insurers claimed from just one', source: 'Critical-illness claims (legally owed from all) · Competition Authority, 2021' },
-      { value: '27%', label: 'gave up on seeing a specialist because of the bureaucracy', source: '52% barely know their medical rights · Midgam / ynet survey' },
+      { value: '27%', label: 'delayed or gave up seeing a specialist — the process is too complex', source: '52%+ have very limited knowledge of their medical rights · Midgam / ynet survey' },
     ],
     fix: 'CoverOS now: Ask before you pay · Claim in a minute',
   },
@@ -54,8 +54,7 @@ export const Slide3Market: React.FC = () => (
       transition={{ delay: 0.1 }}
       style={{ fontSize: 18, fontWeight: 500, color: '#CBD5E1', marginBottom: 22 }}
     >
-      Israelis spend <strong style={{ color: '#38BDF8' }}>₪17.9B a year</strong> on private health insurance{' '}
-      <span className="mono" style={{ fontSize: 12, color: '#94A3B8' }}>(CMA, 2024)</span> — and lose money in two ways:
+      In 2025, Israelis spent <strong style={{ color: '#38BDF8' }}>₪19.6B</strong> on health insurance — and we found two major problems:
     </motion.div>
 
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22 }}>
