@@ -78,7 +78,7 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums. Four in ten adults have both private insurance and extra cover from their health fund. In another study, one in three people had plans that covered the same thing. Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps. We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
+      'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums. Four in ten adults pay for two health plans: private insurance and their HMO’s extra plan. In another study, one in three people had plans that covered the same thing. Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps. We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
     beats: [
       {
         cue: 'Market size',
@@ -86,7 +86,7 @@ export const SLIDES_META: SlideMeta[] = [
       },
       {
         cue: 'Plans overlap',
-        text: 'Four in ten adults have both private insurance and extra cover from their health fund. In another study, one in three people had plans that covered the same thing.',
+        text: 'Four in ten adults pay for two health plans: private insurance and their HMO’s extra plan. In another study, one in three people had plans that covered the same thing.',
       },
       {
         cue: 'Claims and care',

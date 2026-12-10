@@ -7,7 +7,7 @@ const PROBLEMS = [
     n: 1,
     title: 'Paying for overlapping coverage',
     stats: [
-      { value: '40%', label: 'have both private and supplemental health insurance.', source: 'Israelis aged 20+ · CBS Social Survey, 2023' },
+      { value: '40%', label: 'pay for two health plans: private insurance and their HMO’s extra plan.', source: 'Israelis aged 20+ · CBS Social Survey, 2023' },
       { value: '34%', label: 'had two or more policies covering the same thing.', source: 'Policyholders studied · Competition Authority · 2012–2018' },
     ],
     fix: 'Spot overlapping coverage',
