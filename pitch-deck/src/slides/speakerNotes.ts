@@ -78,23 +78,19 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums. Four in ten adults pay for two health plans: private insurance and their HMO’s extra plan. In another study, one in three people had plans that covered the same thing. Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps. We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
+      'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend ₪17.9 billion a year on private health insurance. And families lose money in two ways. Problem one: paying twice. A third of insured people hold duplicate coverage — wasting ₪1.5 billion every year. Problem two: leaving money and care behind. The Competition Authority found that 70% of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with 27% actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
     beats: [
       {
-        cue: 'Market size',
-        text: 'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums.',
+        cue: 'Market Size',
+        text: 'Noa and Amit are not alone — and yes, they’re paying twice too. Israelis spend **₪17.9 billion a year** on private health insurance. And families lose money in two ways.',
       },
       {
-        cue: 'Plans overlap',
-        text: 'Four in ten adults pay for two health plans: private insurance and their HMO’s extra plan. In another study, one in three people had plans that covered the same thing.',
+        cue: 'Problem 1 · Paying Twice',
+        text: '**Problem one: paying twice.** A third of insured people hold duplicate coverage — wasting **₪1.5 billion** every year.',
       },
       {
-        cue: 'Claims and care',
-        text: 'Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps.',
-      },
-      {
-        cue: 'Who we help',
-        text: 'We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
+        cue: 'Problem 2 · Leaving Money & Care Behind',
+        text: '**Problem two: leaving money and care behind.** The Competition Authority found that **70%** of people with critical-illness policies at multiple insurers claimed from only one — even when they were legally owed money from all of them. And more than half of Israelis barely know their medical rights, with **27%** actually giving up on seeing a specialist because of the bureaucracy. We start with families with two or more kids — they hold the most plans, from the most companies.',
       },
     ],
   },
