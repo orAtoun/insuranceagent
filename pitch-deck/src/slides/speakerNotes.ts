@@ -78,23 +78,23 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '1:15 – 2:05',
     theme: 'dark',
     speakerNote:
-      'In 2024, health insurance premiums in Israel totaled 17.9 billion shekels. In Israel, 40% of people aged 20 and up have both private and supplemental health insurance. A separate study found that about a third of policyholders had more than one policy for the same type of coverage. Among critical illness claimants with multiple insurers, 70% claimed from just one. In a separate survey, 27% said they put off or skipped seeing a specialist because the process was too complicated. We start with families with two or more kids and multiple plans. We help them see where plans overlap and how to claim.',
+      'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums. Four in ten adults have both private insurance and extra cover from their health fund. In another study, one in three people had plans that covered the same thing. Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps. We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
     beats: [
       {
         cue: 'Market size',
-        text: 'In 2024, health insurance premiums in Israel totaled 17.9 billion shekels.',
+        text: 'In 2024, Israel spent nearly 18 billion shekels on health insurance premiums.',
       },
       {
-        cue: 'Overlapping coverage',
-        text: 'In Israel, 40% of people aged 20 and up have both private and supplemental health insurance. A separate study found that about a third of policyholders had more than one policy for the same type of coverage.',
+        cue: 'Plans overlap',
+        text: 'Four in ten adults have both private insurance and extra cover from their health fund. In another study, one in three people had plans that covered the same thing.',
       },
       {
-        cue: 'People struggle to use their coverage',
-        text: 'Among critical illness claimants with multiple insurers, 70% claimed from just one. In a separate survey, 27% said they put off or skipped seeing a specialist because the process was too complicated.',
+        cue: 'Claims and care',
+        text: 'Take people who claimed for a serious illness and had more than one insurer. Seven in ten claimed from just one. In a survey, 27% put off or skipped a specialist visit because there were too many steps.',
       },
       {
-        cue: 'Our starting point',
-        text: 'We start with families with two or more kids and multiple plans. We help them see where plans overlap and how to claim.',
+        cue: 'Who we help',
+        text: 'We start with families with two or more kids and several plans. We help them see what overlaps and where to claim.',
       },
     ],
   },
