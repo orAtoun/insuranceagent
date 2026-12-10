@@ -16,8 +16,8 @@ const PROBLEMS = [
     title: 'Paying twice',
     lead: 'Families pay for two plans that cover the same thing.',
     stats: [
-      { value: '1.8M', label: 'duplicate health insurance policies', source: 'Capital Market Authority, 2021' },
-      { value: '34%', label: 'of insured people held duplicate coverage', source: 'Competition Authority, 2021 (data 2012–2018)' },
+      { value: '95%', label: 'of people with private health insurance also pay for their HMO’s plan', source: 'Calcalist, 2025' },
+      { value: '₪1.3B', label: 'a year spent on overlapping coverage', source: 'Ministry of Finance' },
     ],
     fix: 'CoverOS next: Track & audit',
   },
