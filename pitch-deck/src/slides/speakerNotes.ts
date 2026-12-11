@@ -124,23 +124,23 @@ export const SLIDES_META: SlideMeta[] = [
     timing: '2:40 – 3:20',
     theme: 'light',
     speakerNote:
-      'That’s CoverOS. The family uploads all its policies once, and gets four simple tools. Two are built and tested today: Ask before you pay — a clear answer with the exact clause. And Claim in a minute — we check the documents, calculate the refund, and the family approves. Next: Track and audit — what’s left in each plan, and where you’re paying twice. And Plan big events, like a pregnancy or surgery. AI reads the fine print. Code checks the dates, the caps, and the numbers.',
+      'So, how does CoverOS actually work? The idea is simple. The family uploads all its insurance policies once, and from that point, CoverOS provides four main capabilities. First, ask before you pay. Instead of going through dozens of pages of insurance policies, you can simply ask a question: Am I covered? By which provider? And how much can I get back? Second, claim in a minute. One place to submit claims across all your insurance providers. Our agent checks the required documents, calculates the expected refund, and prepares the claim for your approval. These are the two capabilities we’ve already built and tested. Moving forward, we want to introduce two additional capabilities. Track and audit. It’s not just about submitting the claim. It’s about closing the loop, making sure you actually get your money back, and identifying overlapping or unnecessary coverage. And finally, plan big events. Imagine you’re expecting a baby or planning surgery. CoverOS helps you understand in advance what you’re entitled to, which provider covers each step, and how to maximize your benefits. Essentially, we want to move families from reactively dealing with insurance to proactively managing it.',
     beats: [
       {
-        cue: 'One Library · 4 Tools',
-        text: 'That’s CoverOS. The family uploads all its policies once, and gets four simple tools.',
+        cue: 'One Library · 4 Capabilities',
+        text: 'So, how does CoverOS actually work? The idea is simple. The family uploads all its insurance policies **once**, and from that point, CoverOS provides **four main capabilities**.',
       },
       {
         cue: 'Now · Built & Tested',
-        text: '**Two are built and tested today:** *Ask before you pay* — a clear answer with the exact clause. And *Claim in a minute* — we check the documents, calculate the refund, and the family approves.',
+        text: 'First, **ask before you pay**. Instead of going through dozens of pages of insurance policies, you can simply ask a question: Am I covered? By which provider? And how much can I get back? Second, **claim in a minute**. One place to submit claims across all your insurance providers. Our agent checks the required documents, calculates the expected refund, and prepares the claim for your approval. These are the two capabilities we’ve **already built and tested**.',
       },
       {
         cue: 'Next · Roadmap',
-        text: '**Next:** *Track and audit* — what’s left in each plan, and where you’re paying twice. And *Plan big events*, like a pregnancy or surgery.',
+        text: 'Moving forward, we want to introduce two additional capabilities. **Track and audit.** It’s not just about submitting the claim. It’s about closing the loop, making sure you actually get your money back, and identifying overlapping or unnecessary coverage. And finally, **plan big events.** Imagine you’re expecting a baby or planning surgery. CoverOS helps you understand in advance what you’re entitled to, which provider covers each step, and how to maximize your benefits.',
       },
       {
-        cue: 'Architecture Line',
-        text: '**AI reads the fine print. Code checks the dates, the caps, and the numbers.**',
+        cue: 'Close · Reactive → Proactive',
+        text: 'Essentially, we want to move families from **reactively dealing with insurance** to **proactively managing it**.',
       },
     ],
   },

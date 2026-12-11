@@ -22,7 +22,7 @@ const NEXT = [
   {
     icon: BarChart3,
     title: 'Track & audit',
-    body: 'What’s left in each plan, what was paid, and where you pay twice.',
+    body: 'Make sure the money arrives, and spot overlapping or unnecessary cover.',
     example: '“Are we paying twice for the same cover?”',
   },
   {
