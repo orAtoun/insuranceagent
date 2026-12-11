@@ -93,7 +93,7 @@ export const Slide5Solution: React.FC = () => (
 
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}>
       <div>
-        <GroupLabel color="#2563EB">Now · built and tested</GroupLabel>
+        <GroupLabel color="#2563EB">Now · POC</GroupLabel>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
           {NOW.map((it, i) => (
             <Card key={it.title} item={it} idx={i} />
