@@ -6,7 +6,7 @@ import { Avatar, PersonId } from './avatars';
 const TEAM: { id: PersonId; name: string; role: string; color: string }[] = [
   { id: 'or', name: 'Or', role: 'Product', color: '#2563EB' },
   { id: 'yuval', name: 'Yuval', role: 'Finance', color: '#0EA5E9' },
-  { id: 'sergey', name: 'Sergey', role: 'Sales · Google Cloud', color: '#4F46E5' },
+  { id: 'sergey', name: 'Sergey', role: 'Sales', color: '#4F46E5' },
 ];
 
 export const Slide0Cover: React.FC<{ onNext: () => void }> = ({ onNext }) => {
