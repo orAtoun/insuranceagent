@@ -131,12 +131,20 @@ export const SLIDES_META: SlideMeta[] = [
         text: 'So, how does CoverOS actually work? The idea is simple. The family uploads all its insurance policies **once**, and from that point, CoverOS provides **four main capabilities**.',
       },
       {
-        cue: 'Now · Built & Tested',
-        text: 'First, **ask before you pay**. We provide an easy-to-use interface where you can ask any question about your insurance coverage in plain language and get a clear answer based on your actual policies. No need to go through dozens of pages or contact different insurance providers. Second, **claim in a minute**. One place to submit claims across all your insurance providers. Our agent checks the required documents, calculates the expected refund, and prepares the claim for your approval. These are the two capabilities we’ve **already built and tested**.',
+        cue: '1 · Ask Before You Pay',
+        text: 'First, **ask before you pay**. We provide an easy-to-use interface where you can ask any question about your insurance coverage in plain language and get a clear answer based on your actual policies. No need to go through dozens of pages or contact different insurance providers.',
       },
       {
-        cue: 'Next · Roadmap',
-        text: 'Moving forward, we want to introduce two additional capabilities. **Track and audit.** It’s not just about submitting the claim. It’s about closing the loop, making sure you actually get your money back, and identifying overlapping or unnecessary coverage. And finally, **plan big events.** Imagine you’re expecting a baby or planning surgery. CoverOS helps you understand in advance what you’re entitled to, which provider covers each step, and how to maximize your benefits.',
+        cue: '2 · Claim in a Minute',
+        text: 'Second, **claim in a minute**. One place to submit claims across all your insurance providers. Our agent checks the required documents, calculates the expected refund, and prepares the claim for your approval. These are the two capabilities we’ve **already built and tested**.',
+      },
+      {
+        cue: '3 · Track & Audit (Next)',
+        text: 'Moving forward, we want to introduce two additional capabilities. **Track and audit.** It’s not just about submitting the claim. It’s about closing the loop, making sure you actually get your money back, and identifying overlapping or unnecessary coverage.',
+      },
+      {
+        cue: '4 · Plan Big Events (Next)',
+        text: 'And finally, **plan big events.** Imagine you’re expecting a baby or planning surgery. CoverOS helps you understand in advance what you’re entitled to, which provider covers each step, and how to maximize your benefits.',
       },
       {
         cue: 'Close · Reactive → Proactive',

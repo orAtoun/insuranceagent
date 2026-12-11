@@ -29,19 +29,19 @@ interface PresenterViewProps {
 }
 
 /** Render **bold** and *italic* markers safely as React nodes. */
-function renderFormatted(text: string): React.ReactNode[] {
+function renderFormatted(text: string, light = false): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={i} style={{ color: '#7DD3FC', fontWeight: 800 }}>
+        <strong key={i} style={{ color: light ? '#1D4ED8' : '#7DD3FC', fontWeight: 800 }}>
           {part.slice(2, -2)}
         </strong>
       );
     }
     if (part.startsWith('*') && part.endsWith('*')) {
       return (
-        <em key={i} style={{ color: '#FDE68A', fontStyle: 'normal', fontWeight: 700 }}>
+        <em key={i} style={{ color: light ? '#B45309' : '#FDE68A', fontStyle: 'normal', fontWeight: 700 }}>
           {part.slice(1, -1)}
         </em>
       );
@@ -284,7 +284,7 @@ export const PresenterView: React.FC<PresenterViewProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             {current.beats.map((beat, i) => {
               const isMulti = totalSteps > 1 && beat.step !== undefined;
               const isActiveStep = isMulti && beat.step === step;
@@ -298,18 +298,14 @@ export const PresenterView: React.FC<PresenterViewProps> = ({
                     if (isMulti && beat.step !== undefined) onSetStep(beat.step);
                   }}
                   style={{
-                    padding: '16px 20px',
+                    padding: '18px 22px',
                     borderRadius: 14,
                     cursor: isMulti ? 'pointer' : 'default',
-                    background: isActiveStep
-                      ? 'rgba(37, 99, 235, 0.22)'
-                      : isPastStep
-                      ? 'rgba(15, 23, 42, 0.45)'
-                      : 'rgba(15, 23, 42, 0.82)',
-                    border: isActiveStep
-                      ? '1.5px solid #38BDF8'
-                      : '1px solid rgba(148, 163, 184, 0.18)',
-                    opacity: isPastStep ? 0.55 : 1,
+                    background: '#FFFFFF',
+                    border: isActiveStep ? '3px solid #2563EB' : '1px solid #CBD5E1',
+                    borderLeft: isActiveStep ? '8px solid #2563EB' : '8px solid #94A3B8',
+                    boxShadow: isActiveStep ? '0 0 0 4px rgba(37, 99, 235, 0.25)' : 'none',
+                    opacity: isPastStep ? 0.45 : 1,
                     transition: 'all 0.2s ease',
                   }}
                 >
@@ -318,15 +314,15 @@ export const PresenterView: React.FC<PresenterViewProps> = ({
                       <span
                         className="mono"
                         style={{
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: 800,
                           letterSpacing: '0.06em',
                           textTransform: 'uppercase',
                           padding: '3px 8px',
                           borderRadius: 6,
-                          background: isClickCue ? 'rgba(245, 158, 11, 0.22)' : 'rgba(56, 189, 248, 0.14)',
-                          color: isClickCue ? '#FCD34D' : '#7DD3FC',
-                          border: isClickCue ? '1px solid rgba(251, 191, 36, 0.4)' : '1px solid rgba(56, 189, 248, 0.28)',
+                          background: isClickCue ? '#FEF3C7' : '#DBEAFE',
+                          color: isClickCue ? '#92400E' : '#1E3A8A',
+                          border: isClickCue ? '1px solid #F59E0B' : '1px solid #93C5FD',
                         }}
                       >
                         {beat.cue}
@@ -352,11 +348,11 @@ export const PresenterView: React.FC<PresenterViewProps> = ({
                     style={{
                       fontSize,
                       lineHeight: 1.58,
-                      color: '#F8FAFC',
+                      color: '#0F172A',
                       fontWeight: 500,
                     }}
                   >
-                    {renderFormatted(beat.text)}
+                    {renderFormatted(beat.text, true)}
                   </p>
                 </div>
               );
